@@ -324,8 +324,8 @@ article section{padding-bottom:44px;margin-bottom:44px}article .shot{margin-top:
 main{overflow-x:clip}.roles p span{display:inline-block;margin-inline-start:8px;font-weight:600;font-size:.88rem}
 @media(max-width:900px){.moves .side,.moves .roles>li,[dir=rtl].moves .side,[dir=rtl].moves .roles>li{transform:translateY(56px)}.moves .mv.in-view,[dir=rtl].moves .mv.in-view{transform:none}}
 /* Arabic pages: Thmanyah Serif Display, loaded by type-ar.js. Plex Arabic shows until it arrives */
-:root:lang(ar){--display:"Site Display","Site Arabic","Plex Arabic",serif}
-html:lang(ar) body,html:lang(ar) button,html:lang(ar) .btn,html:lang(ar) .strip h2,html:lang(ar) .fx text{font-family:"Site Arabic","Plex Arabic",serif}
+:root:lang(ar){--display:"Site Display","Site Arabic","Plex Arabic",sans-serif}
+html:lang(ar) body,html:lang(ar) button,html:lang(ar) .btn,html:lang(ar) .strip h2,html:lang(ar) .fx text{font-family:"Site Arabic","Plex Arabic",sans-serif}
 html:lang(ar) .lang a[lang=en]{font-family:Manrope,sans-serif}
 
 /* calmer cover: name on one line, more air, softer sculpture */
@@ -675,3 +675,7 @@ html:lang(ar) .front h1{font-size:clamp(2.2rem,min(7.1vw,16svh),7rem);line-heigh
 .top .wrap,.agents .project,.agents .soon li{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html:lang(ar) .front h1{font-size:clamp(2.4rem,min(7.9vw,17svh),7.8rem);line-height:1.35}html:lang(ar) .counts dd,html:lang(ar) .results dd{font-weight:400}@media(max-width:900px){html:lang(ar) .front h1{font-size:clamp(2.1rem,12.2vw,5.8rem)}}
 .top .wrap,.top.stuck .wrap{background:#fff!important}.counts dd,.results dd{font-variant-numeric:tabular-nums lining-nums}.reel{-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+
+/* Arabic: Thmanyah Serif Display Bold for headings and figures, Thmanyah Sans for reading */
+html:lang(ar) .front h1{font-size:clamp(2.4rem,min(7.9vw,17svh),7.8rem)}html:lang(ar) .front .grad{font-size:clamp(1.45rem,2.9vw,2.7rem)}@media(max-width:900px){html:lang(ar) .front h1{font-size:clamp(2.1rem,12.6vw,6rem)}}
+html:lang(ar) .tell .big p{font-family:"Site Arabic","Plex Arabic",sans-serif}
