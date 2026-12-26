@@ -1,0 +1,12 @@
+name:
+  en: Google Sheets
+  ar: Google Sheets
+issuer:
+  en: Google Cloud, Coursera
+  ar: Google Cloud, Coursera
+year: '2025'
+category: soft
+image: /images/certificates/google-sheets.jpg
+published: true
+order: 31
+verify_url: https://coursera.org/verify/292JXE20JP1Q

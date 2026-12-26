@@ -1,0 +1,60 @@
+pillars:
+- title:
+    en: Biomedical engineering
+    ar: الهندسة الطبية الحيوية
+  items:
+  - en: Preparing and analysing ECG signals
+    ar: تجهيز إشارات تخطيط القلب وتحليلها
+  - en: Medical image processing
+    ar: معالجة الصور الطبية
+  - en: Control systems
+    ar: أنظمة التحكم
+  - en: Health informatics
+    ar: المعلوماتية الصحية
+  - en: Tissue engineering
+    ar: هندسة الأنسجة
+- title:
+    en: AI and health data
+    ar: الذكاء الاصطناعي والبيانات الصحية
+  items:
+  - en: Training and evaluating models
+    ar: تدريب النماذج وتقييمها
+  - en: Clinical data analysis
+    ar: تحليل البيانات السريرية
+  - en: Building AI agents
+    ar: بناء وكلاء الذكاء الاصطناعي
+  - en: Web apps in Python
+    ar: تطبيقات الويب بلغة Python
+  - en: Ethics of research with human data
+    ar: أخلاقيات البحث على البيانات البشرية
+- title:
+    en: Teamwork and communication
+    ar: العمل الجماعي والتواصل
+  items:
+  - en: Organizing work and sharing tasks
+    ar: تنظيم العمل وتوزيع المهام
+  - en: Planning programs and events
+    ar: التخطيط للبرامج والفعاليات
+  - en: Preparing media content
+    ar: إعداد المحتوى الإعلامي
+  - en: Presenting technical work
+    ar: عرض العمل التقني
+tools:
+- name: Python
+- name: MATLAB
+- name: IBM watsonx.ai
+- name: Flask
+- name: n8n
+- name: JavaScript
+- name: HTML5
+- name: CSS3
+- name: Git
+- name: GitHub
+- name: VS Code
+- name: Figma
+- name: Canva
+- name: Microsoft Word
+- name: Excel
+- name: PowerPoint
+- name: Google Docs
+- name: Google Sheets

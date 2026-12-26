@@ -1,0 +1,20 @@
+name:
+  en: Biomedical Technology Club
+  ar: نادي التكنولوجيا الطبية
+published: true
+kind: member
+order: 7
+affiliation:
+  en: College of Applied Medical Sciences, King Saud University
+  ar: كلية العلوم الطبية التطبيقية، جامعة الملك سعود
+roles:
+- title:
+    en: Finance and Executive Planning Committee member
+    ar: عضوة في لجنة المالية والتخطيط التنفيذي
+  period:
+    en: January–March 2024, 48 hours
+    ar: يناير – مارس 2024، 48 ساعة
+  status: past
+proof:
+- content/certificates/medical-technology-club-48-hours.yml
+logo: /images/organizations/king-saud-university.png

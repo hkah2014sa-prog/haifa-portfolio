@@ -1,0 +1,21 @@
+name:
+  en: Darb Initiative
+  ar: مبادرة درب
+published: true
+kind: lead
+order: 3
+affiliation:
+  en: Student Partnership Program, King Saud University
+  ar: برنامج الشراكة الطلابية، جامعة الملك سعود
+roles:
+- title:
+    en: Media Committee Leader
+    ar: قائدة اللجنة الإعلامية
+  period:
+    en: January–March 2025
+    ar: يناير – مارس 2025
+  status: past
+description:
+  en: A student initiative that develops business marketing skills.
+  ar: مبادرة طلابية لتطوير مهارات التسويق في مجال الأعمال.
+logo: /images/organizations/darb.png

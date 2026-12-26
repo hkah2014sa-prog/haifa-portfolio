@@ -1,0 +1,20 @@
+name:
+  en: Numu Initiative
+  ar: مبادرة نمو
+published: true
+kind: member
+order: 8
+affiliation:
+  en: Innovation and Entrepreneurship Club, King Saud University
+  ar: نادي الابتكار وريادة الأعمال، جامعة الملك سعود
+roles:
+- title:
+    en: Design team member
+    ar: عضوة في فريق التصميم
+  period:
+    en: Second semester of 1445 H (2024), 28 hours
+    ar: الفصل الدراسي الثاني 1445هـ (2024)، 28 ساعة
+  status: past
+proof:
+- content/certificates/numu-initiative-28-hours.yml
+logo: /images/organizations/numu.png

@@ -1,0 +1,110 @@
+title:
+  en: Medical equipment maintenance agent
+  ar: وكيل صيانة الأجهزة الطبية
+published: true
+featured: false
+agent: true
+order: 3
+context:
+  en: AI agent prepared for a Thakaa Center workshop, King Saud University, 2026
+  ar: وكيل ذكاء اصطناعي لورشة مركز ذكاء في جامعة الملك سعود، 2026
+summary:
+  en: A nurse or technician describes a fault in plain words. The agent finds the engineer responsible for the device, sets the priority and opens the ticket.
+  ar: يصف الممارس الصحي العطل بكلماته، فيحدد الوكيل المهندس المسؤول عن الجهاز، ويضع أولوية الإصلاح، ويفتح البلاغ.
+cover_figure: agent_flow
+disclaimer:
+  en: A teaching case with fictional hospital data. It is not used in a hospital.
+  ar: حالة تعليمية ببيانات مستشفى افتراضية، ولا تُستخدم في مستشفى.
+highlights:
+- title:
+    en: Problem
+    ar: المشكلة
+  text:
+    en: A fault report has to reach an engineer who knows the device, is on shift and has room for it.
+    ar: يجب أن يصل البلاغ إلى مهندس يعرف الجهاز، وعلى رأس العمل، ولديه وقت له.
+- title:
+    en: My part
+    ar: دوري
+  text:
+    en: I built the workflow in n8n and wrote the rules the agent follows, with AI guidance.
+    ar: بنيت سير العمل في n8n وكتبت القواعد التي يتبعها الوكيل، بمساعدة الذكاء الاصطناعي.
+- title:
+    en: Built with
+    ar: الأدوات المستخدمة
+  text:
+    en: n8n, Google Gemini, Google Sheets
+    ar: n8n وGoogle Gemini وGoogle Sheets
+- title:
+    en: Used for
+    ar: الغرض منه
+  text:
+    en: Prepared for a hands-on workshop for Biomedical Engineering students
+    ar: أُعدّ لورشة تطبيقية لطالبات وطلاب الهندسة الطبية الحيوية
+sections:
+- _block: figure
+  heading:
+    en: How it works
+    ar: كيف يعمل
+  body:
+    en: The agent must read the data before it decides. It never picks an engineer from memory.
+    ar: يجب أن يقرأ الوكيل البيانات قبل أن يقرر، ولا يختار مهندساً من ذاكرته.
+  figure: agent_flow
+- _block: steps
+  heading:
+    en: From report to ticket
+    ar: من البلاغ إلى التذكرة
+  items:
+  - title:
+      en: Understand the report
+      ar: فهم البلاغ
+    text:
+      en: If the device is not named, the agent asks one short question and stops. It does not guess.
+      ar: إذا لم يُذكر اسم الجهاز، يسأل الوكيل سؤالاً قصيراً ويتوقف، ولا يخمّن.
+  - title:
+      en: Find the engineer
+      ar: اختيار المهندس
+    text:
+      en: Same specialty as the device, on shift, with the fewest open tickets.
+      ar: من نفس تخصص الجهاز، وعلى رأس العمل، ولديه أقل عدد من البلاغات المفتوحة.
+  - title:
+      en: Set the priority
+      ar: تحديد الأولوية
+    text:
+      en: Critical only when the device is life-critical and a patient depends on it now.
+      ar: يكون البلاغ حرجاً فقط إذا كان الجهاز مرتبطاً بحياة المريض، ومريض يعتمد عليه الآن.
+  - title:
+      en: Save the ticket
+      ar: حفظ التذكرة
+    text:
+      en: Device, department, engineer, priority, fault type and target times.
+      ar: الجهاز، والقسم، والمهندس، والأولوية، ونوع العطل، والوقت المستهدف.
+- _block: cards
+  heading:
+    en: Three priorities
+    ar: ثلاث أولويات
+  items:
+  - title:
+      en: Critical
+      ar: حرج
+    text:
+      en: Respond in 15 minutes, fix in 4 hours
+      ar: الاستجابة خلال 15 دقيقة، والإصلاح خلال 4 ساعات
+  - title:
+      en: High
+      ar: عالٍ
+    text:
+      en: Respond in 2 hours, fix in 24 hours
+      ar: الاستجابة خلال ساعتين، والإصلاح خلال 24 ساعة
+  - title:
+      en: Routine
+      ar: اعتيادي
+    text:
+      en: Respond in 1 day, fix in 3 working days
+      ar: الاستجابة خلال يوم، والإصلاح خلال 3 أيام عمل
+- _block: text
+  heading:
+    en: How it is checked
+    ar: كيف نقيّمه
+  body:
+    en: 'Ten reports with known answers go through the agent. Three things are scored: the engineer, the priority and the fault type.'
+    ar: 'نمرر على الوكيل عشرة بلاغات معروفة الإجابة، ونقيس ثلاثة أشياء: اختيار المهندس، والأولوية، ونوع العطل.'

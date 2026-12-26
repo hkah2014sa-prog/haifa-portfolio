@@ -1,0 +1,327 @@
+title:
+  en: ECG and vital signs in emergency cardiac triage
+  ar: تخطيط القلب والعلامات الحيوية في فرز حالات القلب الطارئة
+published: true
+featured: true
+order: 1
+context:
+  en: Graduation research, King Saud University
+  ar: بحث التخرج، جامعة الملك سعود
+people:
+- role:
+    en: Team
+    ar: الفريق
+  name:
+    en: |-
+      Haifa Khalid Alhammad
+      Haya Albaraka
+    ar: |-
+      هيفاء خالد الحماد
+      هيا البركة
+- role:
+    en: Supervisor
+    ar: المشرف
+  name:
+    en: Prof. Nabil A. Alrajeh
+    ar: أ.د. نبيل الراجح
+question:
+  en: Can the ECG add to what vital signs already say about how urgent an emergency cardiac case is?
+  ar: هل يضيف تخطيط القلب معلومة جديدة إلى العلامات الحيوية عند تحديد مدى استعجال الحالة القلبية في الطوارئ؟
+summary:
+  en: First semester complete. I work on the ECG data and the ECG model in a team of two.
+  ar: انتهينا من الفصل الدراسي الأول. أعمل على بيانات تخطيط القلب ونموذجه، ضمن فريق من طالبتين.
+cover_figure: cardio_model
+disclaimer:
+  en: This is an academic research project and prototype. It has not been clinically validated or deployed for patient care.
+  ar: مشروع بحثي أكاديمي ونموذج أولي. لم يخضع لتحقق سريري، ولا يُستخدم في رعاية المرضى.
+highlights:
+- title:
+    en: Problem
+    ar: المشكلة
+  text:
+    en: Staff have to judge urgency quickly, and missing a critical case is the costliest error.
+    ar: يحتاج الطاقم إلى تحديد درجة الاستعجال بسرعة، وأخطر خطأ هو ألا تُكتشف حالة حرجة.
+- title:
+    en: My part
+    ar: دوري
+  text:
+    en: The ECG data and the ECG model. I also led the fusion design and the methodology decisions.
+    ar: بيانات تخطيط القلب ونموذجه، وقيادة تصميم الدمج (Fusion) والقرارات المنهجية.
+- title:
+    en: So far
+    ar: ما أنجزناه
+  text:
+    en: Data linked, signals prepared, and two ECG models compared in a 600-record prototype experiment.
+    ar: ربط البيانات، وتجهيز الإشارات، ومقارنة نموذجين لتخطيط القلب في تجربة نموذج أولي على 600 سجل.
+- title:
+    en: Next
+    ar: الخطوة التالية
+  text:
+    en: Train on the full cohort and compare three ways of combining the two sources.
+    ar: التدريب على العينة الكاملة، والمقارنة بين ثلاث طرق لدمج المصدرين.
+sections:
+- _block: text
+  heading:
+    en: The question
+    ar: سؤال البحث
+  body:
+    en: |-
+      A patient arrives with chest pain or shortness of breath. Staff have vital signs, some background and an ECG, and little time.
+
+      Our research asks whether the ECG improves the classification beyond vital signs alone, using only what is known early in the visit. The model estimates how urgent the case is. It does not diagnose.
+    ar: |-
+      يصل مريض إلى الطوارئ وهو يشكو من ألم في الصدر أو ضيق في التنفس. لدى الطاقم علاماته الحيوية وبعض المعلومات عنه وتخطيط قلبه، والوقت ضيق.
+
+      سؤال بحثنا: هل يتحسن التصنيف إذا أضفنا تخطيط القلب إلى العلامات الحيوية؟ ونعتمد فقط على المعلومات المتوفرة في بداية الزيارة. النموذج يقدّر درجة الاستعجال، ولا يشخّص المرض.
+- _block: cards
+  heading:
+    en: Who did what
+    ar: توزيع العمل
+  items:
+  - title:
+      en: My work
+      ar: عملي
+    text:
+      en: |-
+        - ECG data preparation
+        - The ECG model
+        - Leading the fusion design and methodology decisions
+      ar: |-
+        - تجهيز بيانات تخطيط القلب
+        - نموذج تخطيط القلب
+        - قيادة تصميم الدمج والقرارات المنهجية
+  - title:
+      en: Shared
+      ar: عمل مشترك
+    text:
+      en: |-
+        - Linking the data
+        - The report
+        - The presentation
+      ar: |-
+        - ربط البيانات
+        - التقرير
+        - العرض
+  - title:
+      en: My teammate
+      ar: عمل زميلتي
+    text:
+      en: |-
+        - Vital signs data and model
+        - Evaluation
+      ar: |-
+        - بيانات العلامات الحيوية ونموذجها
+        - التقييم
+- _block: steps
+  heading:
+    en: First semester, step by step
+    ar: الفصل الدراسي الأول، خطوة بخطوة
+  items:
+  - title:
+      en: Defined the problem
+      ar: حددنا المشكلة
+    text:
+      en: 'One clear job for the model: estimate urgency, not diagnose.'
+      ar: 'للنموذج مهمة واحدة واضحة: تقدير درجة الاستعجال، وليس التشخيص.'
+  - title:
+      en: Studied the field and chose the data
+      ar: درسنا المجال واخترنا البيانات
+    text:
+      en: Literature review, then credentialed access to a PhysioNet dataset under its data use agreement.
+      ar: راجعنا الدراسات السابقة، ثم حصلنا على صلاحية الوصول إلى قاعدة بيانات من PhysioNet وفق اتفاقية استخدام البيانات.
+  - title:
+      en: Set the rules for choosing patients
+      ar: وضعنا شروط اختيار المرضى
+    text:
+      en: By the complaint recorded at triage, because that is what is known when the patient arrives.
+      ar: اخترنا الزيارات حسب الشكوى المسجلة عند الفرز، لأنها المعلومة المتوفرة وقت وصول المريض.
+  - title:
+      en: Linked ECGs with vital signs
+      ar: ربطنا التخطيط بالعلامات الحيوية
+    text:
+      en: Same patient, same emergency visit, using the links already in the dataset.
+      ar: للمريض نفسه وفي زيارة الطوارئ نفسها، اعتماداً على الربط الموجود في قاعدة البيانات.
+  - title:
+      en: Ran a prototype experiment
+      ar: أجرينا تجربة نموذج أولي
+    text:
+      en: Two ECG models on 600 records, to test the pipeline before full-scale training.
+      ar: جرّبنا نموذجين لتخطيط القلب على 600 سجل، للتأكد من خطوات العمل قبل التدريب الكامل.
+- _block: cards
+  heading:
+    en: Three levels of urgency
+    ar: ثلاث درجات للاستعجال
+  body:
+    en: The levels come from what happened to the patient later. That information is used for labels only, never as a model input.
+    ar: تُحدَّد الدرجة بناءً على ما حدث للمريض لاحقاً. نستخدم هذه المعلومة في التصنيف المرجعي (Labels) فقط، ولا تدخل إلى النموذج.
+  items:
+  - title:
+      en: Critical
+      ar: حرجة
+    text:
+      en: ICU admission or death within 24 hours
+      ar: دخول العناية المركزة أو الوفاة خلال 24 ساعة
+  - title:
+      en: Admitted
+      ar: تنويم
+    text:
+      en: Reached an inpatient unit without a critical event
+      ar: الانتقال إلى قسم التنويم بدون حدث حرج
+  - title:
+      en: Discharged
+      ar: خروج
+    text:
+      en: All other visits
+      ar: بقية الزيارات
+- _block: bars
+  heading:
+    en: The 600-record prototype experiment
+    ar: تجربة النموذج الأولي على 600 سجل
+  body:
+    en: |-
+      **These are prototype results on 90 validation records. They are not full-dataset performance and not a clinical validation.** The classes were balanced on purpose, so guessing would score about 33% (dashed line).
+
+      The two models differ by 3 correct records out of 90, which is too small to call one better. Critical recall was 43.33%, so more than half of the critical cases were missed. That is why this class is now checked on its own.
+    ar: |-
+      **هذه نتائج نموذج أولي على 90 سجلاً في مجموعة التحقق (Validation). لا تمثل الأداء على البيانات الكاملة، وليست تحققاً سريرياً.** وزّعنا الفئات بالتساوي عن قصد، لذلك تكون نتيجة التخمين العشوائي نحو 33% (الخط المتقطع).
+
+      الفرق بين النموذجين 3 سجلات صحيحة من أصل 90، ولا يكفي للقول إن أحدهما أفضل. وكانت قيمة Recall للحالات الحرجة 43.33%، أي أن النموذج لم يكتشف أكثر من نصفها. لهذا السبب نقيس الآن هذه الفئة وحدها.
+  unit: percent
+  reference: 33.3
+  items:
+  - label:
+      en: Accuracy, CNN-LSTM
+      ar: Accuracy، نموذج CNN-LSTM
+    value: 52.22
+  - label:
+      en: Accuracy, BiLSTM
+      ar: Accuracy، نموذج BiLSTM
+    value: 55.56
+  - label:
+      en: Macro F1, CNN-LSTM
+      ar: Macro F1، نموذج CNN-LSTM
+    value: 50.47
+  - label:
+      en: Macro F1, BiLSTM
+      ar: Macro F1، نموذج BiLSTM
+    value: 54.33
+  - label:
+      en: Critical recall, BiLSTM
+      ar: Recall للحالات الحرجة، نموذج BiLSTM
+    value: 43.33
+- _block: text
+  heading:
+    en: Challenges and lessons
+    ar: التحديات والدروس
+  body:
+    en: |-
+      - **A small sample hides a lot.** 600 records cannot show how a model behaves on the full cohort.
+      - **Accuracy is not enough.** It can look acceptable while critical patients are missed.
+      - **Data handling comes first.** Preparation has to improve before the choice of model means much.
+    ar: |-
+      - **العينة الصغيرة لا تكفي للحكم.** 600 سجل لا توضّح كيف سيعمل النموذج على العينة الكاملة.
+      - **الدقة الكلية (Accuracy) وحدها لا تكفي.** قد تبدو مقبولة، بينما لم يكتشف النموذج حالات حرجة.
+      - **البيانات تأتي أولاً.** يجب أن نحسّن تجهيز البيانات قبل أن يكون لاختيار النموذج أثر واضح.
+- _block: bars
+  heading:
+    en: The data
+    ar: البيانات
+  body:
+    en: We use MIMIC-IV-Ext-MDS-ED, which links ECGs to emergency visits. The counts below are ECG records in the source data, before the cardiac cohort is selected. Only totals are shown here.
+    ar: نستخدم قاعدة MIMIC-IV-Ext-MDS-ED، وهي تربط تخطيطات القلب بزيارات الطوارئ. الأعداد التالية هي سجلات التخطيط في البيانات الأصلية قبل اختيار العينة القلبية، ونعرض هنا الأعداد الإجمالية فقط.
+  technical: true
+  unit: count
+  items:
+  - label:
+      en: ECG records
+      ar: سجلات تخطيط القلب
+    value: 129095
+  - label:
+      en: With vital signs within 90 minutes
+      ar: سجلات معها علامات حيوية خلال 90 دقيقة
+    value: 97527
+  - label:
+      en: With vital signs within 30 minutes
+      ar: سجلات معها علامات حيوية خلال 30 دقيقة
+    value: 79787
+- _block: text
+  heading:
+    en: Choosing the cohort
+    ar: اختيار العينة
+  body:
+    en: |-
+      Visits are selected by the main complaint at triage, not by diagnosis:
+
+      - Chest pain
+      - Shortness of breath
+      - Palpitations
+      - Syncope
+      - Near-syncope
+
+      All visits of one patient stay in the same split, so the model is never tested on someone it was trained on.
+    ar: |-
+      نختار الزيارات حسب الشكوى الرئيسية عند الفرز، وليس حسب التشخيص:
+
+      - ألم الصدر
+      - ضيق التنفس
+      - خفقان القلب
+      - الإغماء
+      - الشعور بقرب الإغماء
+
+      جميع زيارات المريض الواحد تبقى في مجموعة واحدة، حتى لا يُختبر النموذج على مريض تدرّب على بياناته.
+  technical: true
+- _block: facts
+  heading:
+    en: ECG signal preparation
+    ar: تجهيز إشارة تخطيط القلب
+  technical: true
+  items:
+  - title:
+      en: Recording
+      ar: التسجيل
+    text:
+      en: 12 leads, 10 seconds
+      ar: 12-lead، لمدة 10 ثوانٍ
+  - title:
+      en: Original signal
+      ar: الإشارة الأصلية
+    text:
+      en: 500 Hz, 5,000 samples per lead
+      ar: ‏500 Hz، أي 5,000 عينة لكل lead
+  - title:
+      en: Model input
+      ar: مدخلات النموذج
+    text:
+      en: 100 Hz, 1,000 samples per lead
+      ar: ‏100 Hz، أي 1,000 عينة لكل lead
+- _block: figure
+  heading:
+    en: 'Second semester: three ways to combine the sources'
+    ar: 'الفصل الدراسي الثاني: ثلاث طرق لدمج المصدرين'
+  body:
+    en: This work is planned and has not been completed yet.
+    ar: هذا العمل ضمن الخطة، ولم يُنجز بعد.
+  figure: fusion_methods
+- _block: facts
+  heading:
+    en: Project information
+    ar: معلومات المشروع
+  items:
+  - title:
+      en: Full title
+      ar: العنوان الكامل
+    text:
+      en: 'CardioTriage: A Bimodal Deep-Learning System Fusing ECG and Vital Signs for Multi-Level Emergency Cardiac Triage'
+      ar: 'CardioTriage: A Bimodal Deep-Learning System Fusing ECG and Vital Signs for Multi-Level Emergency Cardiac Triage'
+  - title:
+      en: Team
+      ar: الفريق
+    text:
+      en: Haifa Khalid Alhammad and Haya Albaraka, supervised by Prof. Nabil A. Alrajeh
+      ar: هيفاء خالد الحماد وهيا البركة، بإشراف أ.د. نبيل الراجح
+  - title:
+      en: Stage
+      ar: المرحلة
+    text:
+      en: First semester of 2026–2027 complete
+      ar: انتهى الفصل الأول من العام الجامعي 2026–2027

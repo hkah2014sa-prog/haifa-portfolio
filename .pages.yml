@@ -1,0 +1,351 @@
+# Pages CMS: describes the forms. You do not need to edit this file for normal updates.
+media:
+  - name: images
+    label: الصور
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 3MB
+  - name: files
+    label: الملفات (السيرة)
+    input: files
+    output: /files
+    extensions: [pdf]
+    rename: safe
+
+settings:
+  commit:
+    templates:
+      create: 'إضافة {filename}'
+      update: 'تعديل {filename}'
+      delete: 'حذف {filename}'
+
+components:
+  line:
+    type: object
+    fields:
+      - { name: en, label: English, type: string, required: true }
+      - { name: ar, label: العربي, type: string, required: true }
+  paragraph:
+    type: object
+    fields:
+      - { name: en, label: English, type: text, required: true, options: { rows: 5 } }
+      - { name: ar, label: العربي, type: text, required: true, options: { rows: 5 } }
+  published:
+    type: boolean
+    label: ظاهر في الموقع
+    description: إذا طفّيتيه ما يظهر في الموقع. لكنه يبقى مرئي في مستودع GitHub لأنه عام
+    default: false
+  order:
+    type: number
+    label: الترتيب
+    description: الرقم الأصغر يطلع أول
+  title_text:
+    type: object
+    label: العناصر
+    list:
+      collapsible: { collapsed: true, summary: '{index}. {title.ar}' }
+    fields:
+      - { name: title, label: العنوان, component: line, required: true }
+      - { name: text, label: النص, component: paragraph }
+
+content:
+  - name: projects
+    label: المشاريع
+    type: collection
+    path: content/projects
+    format: yaml
+    filename: { template: '{fields.title.en}.yml' }
+    subfolders: false
+    create: { label: مشروع جديد }
+    view:
+      fields: [title.ar, title.en, published, order]
+      primary: title.en
+      sort: [order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: اسم المشروع, component: line, required: true }
+      - { name: published, component: published }
+      - { name: featured, label: مشروع رئيسي (بطاقة داكنة كبيرة), type: boolean, default: false }
+      - { name: agent, label: وكيل ذكاء اصطناعي (يظهر في قسم الوكلاء), type: boolean }
+      - { name: order, component: order }
+      - { name: context, label: السياق, description: 'مثل: مشروع مقرر، جامعة الملك سعود، 2027', component: line, required: true }
+      - name: people
+        label: أصحاب المشروع والمشرف (اختياري)
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{role.ar}: {name.ar}' } }
+        fields:
+          - { name: role, label: الصفة, description: 'مثل: الفريق، المشرف', component: line, required: true }
+          - { name: name, label: الاسم, description: كل اسم في سطر, component: paragraph, required: true }
+      - { name: subtitle, label: عنوان فرعي (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+      - { name: question, label: السؤال أو الفكرة الرئيسية (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+      - { name: summary, label: ملخص المشروع, component: paragraph, required: true }
+      - { name: cover, label: صورة المشروع, type: image, options: { media: images } }
+      - { name: cover_alt, label: وصف الصورة, description: يقرأه المكفوفون ومحركات البحث. مطلوب إذا فيه صورة, component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+      - { name: logo, label: الشعار (اختياري), type: image, options: { media: images } }
+      - name: cover_figure
+        label: رسم جاهز بدل الصورة (اختياري)
+        type: select
+        options:
+          values:
+            - { value: cardio_model, label: تصميم نموذج مشروع التخرج }
+            - { value: agent_flow, label: وكيل الصيانة }
+      - { name: repository, label: رابط الكود على GitHub (اختياري), type: string }
+      - { name: demo, label: رابط النسخة التجريبية (اختياري), type: string }
+      - { name: disclaimer, label: تنويه (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+      - { name: highlights, label: 'الخلاصة أعلى الصفحة (المشكلة، دوري، ما أُنجز)', component: title_text, list: { max: 4, collapsible: { collapsed: true, summary: '{index}. {title.ar}' } } }
+      - name: sections
+        label: أقسام الصفحة
+        type: block
+        list:
+          collapsible: { collapsed: true, summary: '{index}. {heading.ar}' }
+        blocks:
+          - name: text
+            label: نص
+            fields:
+              - { name: heading, label: عنوان القسم, component: line, required: true }
+              - { name: body, label: النص, description: 'سطر فاضي = فقرة جديدة. ابدئي السطر بـ `- ` لنقطة. اكتبي `**كلمة**` لخط عريض', component: paragraph, required: true }
+              - { name: technical, label: تفاصيل تقنية (ينفتح بالضغط), type: boolean }
+          - name: gallery
+            label: صور
+            fields:
+              - { name: heading, label: عنوان القسم, component: line, required: true }
+              - { name: body, label: مقدمة (اختياري), component: paragraph, collapsible: { collapsed: true, summary: '{ar}' } }
+              - { name: technical, label: تفاصيل تقنية (ينفتح بالضغط), type: boolean }
+              - name: items
+                label: الصور
+                type: object
+                list: { collapsible: { summary: '{index}. {alt.ar}' } }
+                fields:
+                  - { name: image, label: الصورة, type: image, required: true, options: { media: images } }
+                  - { name: alt, label: وصف الصورة, component: line, required: true }
+                  - { name: caption, label: التعليق تحت الصورة (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+          - name: steps
+            label: خطوات
+            fields: &with_items
+              - { name: heading, label: عنوان القسم, component: line, required: true }
+              - { name: body, label: مقدمة (اختياري), component: paragraph, collapsible: { collapsed: true, summary: '{ar}' } }
+              - { name: technical, label: تفاصيل تقنية (ينفتح بالضغط), type: boolean }
+              - { name: items, component: title_text }
+          - name: cards
+            label: بطاقات
+            fields: *with_items
+          - name: facts
+            label: جدول معلومات
+            fields: *with_items
+          - name: bars
+            label: أرقام بأعمدة
+            fields:
+              - { name: heading, label: عنوان القسم, component: line, required: true }
+              - { name: body, label: مقدمة (اختياري), component: paragraph, collapsible: { collapsed: true, summary: '{ar}' } }
+              - { name: technical, label: تفاصيل تقنية (ينفتح بالضغط), type: boolean }
+              - name: unit
+                label: نوع الأرقام
+                type: select
+                required: true
+                options: { values: [{ value: percent, label: نسبة مئوية }, { value: count, label: عدد }] }
+              - { name: reference, label: خط مقارنة (اختياري), type: number }
+              - name: items
+                label: الأرقام
+                type: object
+                list: { collapsible: { summary: '{index}. {label.ar}' } }
+                fields:
+                  - { name: label, label: الاسم, component: line, required: true }
+                  - { name: value, label: القيمة, type: number, required: true }
+          - name: figure
+            label: رسم جاهز
+            fields:
+              - { name: heading, label: عنوان القسم, component: line, required: true }
+              - { name: body, label: مقدمة (اختياري), component: paragraph, collapsible: { collapsed: true, summary: '{ar}' } }
+              - { name: technical, label: تفاصيل تقنية (ينفتح بالضغط), type: boolean }
+              - name: figure
+                label: الرسم
+                type: select
+                required: true
+                options: { values: [{ value: fusion_methods, label: طرق الدمج الثلاث }, { value: cardio_model, label: تصميم نموذج مشروع التخرج }, { value: agent_flow, label: وكيل الصيانة }] }
+
+  - name: certificates
+    label: الشهادات
+    type: collection
+    path: content/certificates
+    format: yaml
+    filename: { template: '{fields.name.en}.yml' }
+    subfolders: false
+    create: { label: شهادة جديدة }
+    view:
+      fields: [name.en, category, year, published]
+      primary: name.en
+      sort: [order, year]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: اسم الشهادة, component: line, required: true }
+      - { name: issuer, label: الجهة, component: line, required: true }
+      - { name: year, label: السنة, type: string }
+      - name: category
+        label: التصنيف
+        type: select
+        required: true
+        options:
+          values:
+            - { value: bme, label: الهندسة الطبية الحيوية }
+            - { value: prog, label: البرمجة وعلم البيانات }
+            - { value: ai, label: الذكاء الاصطناعي }
+            - { value: soft, label: البرمجيات }
+            - { value: pro, label: التطوير المهني }
+            - { value: vol, label: 'التقدير والتطوع (تظهر في صفحة القيادة والخبرات)' }
+      - { name: image, label: صورة الشهادة, description: 'غطّي رقم الهوية والرقم الجامعي قبل الرفع. بدون صورة يظهر الاسم بس', type: image, options: { media: images, path: images/certificates } }
+      - { name: published, component: published }
+      - { name: order, component: order }
+      - { name: featured, label: تظهر في تبويب الأهم, type: boolean }
+      - { name: verify_url, label: رابط التحقق (اختياري), type: string }
+      - { name: note, label: ملاحظة (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+
+  - name: leadership
+    label: القيادة والخبرات
+    type: collection
+    path: content/leadership
+    format: yaml
+    filename: { template: '{fields.name.en}.yml' }
+    subfolders: false
+    create: { label: إضافة جهة }
+    view:
+      fields: [name.ar, kind, published, order]
+      primary: name.en
+      sort: [order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: الجهة أو المبادرة, component: line, required: true }
+      - { name: published, component: published }
+      - name: kind
+        label: النوع
+        description: لا تسجلين العضوية كمنصب قيادي
+        type: select
+        required: true
+        options: { values: [{ value: lead, label: منصب قيادي }, { value: member, label: عضوية }, { value: event, label: تنظيم أو تطوع }] }
+      - { name: logo, label: الشعار (اختياري), type: image, options: { media: images } }
+      - { name: affiliation, label: تتبع لمن, description: 'مثل: برنامج الشراكة الطلابية، جامعة الملك سعود', component: line, required: true }
+      - { name: order, component: order }
+      - name: roles
+        label: المناصب (الأحدث أول)
+        type: object
+        list: { collapsible: { summary: '{title.ar}' } }
+        fields:
+          - { name: title, label: المسمى, component: line, required: true }
+          - { name: period, label: الفترة, component: line, required: true }
+          - { name: status, label: الحالة (اختياري), description: اتركيها فاضية إذا مو متأكدة, type: select, options: { values: [{ value: current, label: حالياً }, { value: past, label: سابقاً }] } }
+      - { name: description, label: وش سويتي فعلاً (اختياري), component: paragraph, collapsible: { collapsed: true, summary: '{ar}' } }
+      - { name: results_note, label: توضيح الأرقام, component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+      - name: results
+        label: أرقام (اختياري)
+        type: object
+        list: { max: 4, collapsible: { summary: '{value} {label.ar}' } }
+        fields:
+          - { name: label, label: الاسم, component: line, required: true }
+          - { name: value, label: الرقم, type: string, required: true }
+      - { name: proof, label: الشهادات اللي تثبتها (اختياري), type: reference, list: true, options: { collection: certificates, value: '{path}', label: '{name.ar}', search: 'name.ar,name.en' } }
+
+  - name: leadership_page
+    label: مقدمة صفحة القيادة
+    type: file
+    path: content/leadership-page.yml
+    format: yaml
+    operations: { delete: false }
+    fields:
+      - { name: title, label: عنوان الصفحة, component: line, required: true }
+      - { name: intro, label: الجملة تحت العنوان, component: line, required: true }
+      - { name: growth_title, label: عنوان قسم التطور, component: line, required: true }
+      - { name: growth, label: نص قسم التطور, component: paragraph, required: true }
+      - { name: steps, component: title_text, label: المراحل }
+
+  - name: profile
+    label: معلوماتي والغلاف
+    type: file
+    path: content/profile.yml
+    format: yaml
+    operations: { delete: false }
+    fields:
+      - { name: name, label: الاسم, component: line, required: true }
+      - { name: role, label: التعريف تحت الاسم, component: line, required: true }
+      - { name: major, label: التخصص, component: line, required: true }
+      - { name: headline, label: الجملة الرئيسية, component: line, required: true }
+      - { name: about_title, label: عنوان قسم النبذة, component: line, required: true }
+      - { name: about, label: نبذة عني, component: paragraph, required: true }
+      - { name: contact_line, label: العبارة الصغيرة في آخر الصفحة, component: line, required: true }
+      - { name: degree, label: الدرجة, component: line, required: true }
+      - { name: university, label: الجامعة, component: line, required: true }
+      - { name: university_logo, label: شعار الجامعة (اختياري), type: image, options: { media: images } }
+      - { name: graduation, label: سنة التخرج المتوقعة, type: string, required: true, pattern: { regex: '^20[0-9][0-9]$', message: اكتبي السنة بأربعة أرقام } }
+      - { name: languages, label: اللغات, component: line, required: true }
+      - { name: location, label: المدينة, component: line, required: true }
+      - { name: description, label: وصف الموقع في Google, component: line, required: true }
+      - { name: email, label: البريد, type: string, required: true }
+      - { name: phone, label: رقم الجوال (مثل +966 5X XXX XXXX), type: string }
+      - { name: show_phone, label: إظهار رقم الجوال في الموقع, type: boolean }
+      - { name: focus, label: مجال الاهتمام (الشريط تحت الاسم), component: line, required: true }
+      - { name: linkedin, label: رابط LinkedIn, type: string, required: true }
+      - { name: github, label: رابط GitHub, type: string }
+      - { name: show_github, label: إظهار رابط GitHub, type: boolean }
+      - { name: cv, label: السيرة الذاتية PDF, type: file, options: { media: files, extensions: [pdf] } }
+
+  - name: agents
+    label: قسم الوكلاء
+    type: file
+    path: content/agents.yml
+    format: yaml
+    operations: { delete: false }
+    fields:
+      - { name: title, label: عنوان القسم, component: line, required: true }
+      - { name: intro, label: الجملة تحت العنوان, component: line, required: true }
+      - name: soon
+        label: وكلاء قريباً (احذفي الخانة لما يجهز الوكيل وتضيفينه مشروع)
+        type: object
+        list: { collapsible: { summary: '{title.ar}' } }
+        fields:
+          - { name: title, label: الاسم, component: line, required: true }
+
+  - name: organizations
+    label: البرامج والجهات
+    type: file
+    path: content/organizations.yml
+    format: yaml
+    operations: { delete: false }
+    fields:
+      - { name: title, label: عنوان القسم, component: line, required: true }
+      - { name: intro, label: الجملة تحت العنوان, component: line, required: true }
+      - name: programs
+        label: البرامج
+        type: object
+        list: { collapsible: { summary: '{year} {title.ar}' } }
+        fields:
+          - { name: year, label: السنة, type: string }
+          - { name: title, label: اسم البرنامج, component: line, required: true }
+          - { name: text, label: وش سويتي فيه, component: line, required: true }
+          - name: logos
+            label: شعارات البرنامج
+            type: object
+            list: { collapsible: { summary: '{name.ar}' } }
+            fields:
+              - { name: name, label: اسم الجهة, component: line, required: true }
+              - { name: logo, label: الشعار, description: PNG بخلفية شفافة, type: image, required: true, options: { media: images } }
+
+  - name: skills
+    label: المهارات والأدوات
+    type: file
+    path: content/skills.yml
+    format: yaml
+    operations: { delete: false }
+    fields:
+      - name: pillars
+        label: جوانب المهارات (ثلاثة أفضل)
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{title.ar}' } }
+        fields:
+          - { name: title, label: العنوان, component: line, required: true }
+          - { name: items, label: المهارات, component: line, list: { collapsible: { collapsed: true, summary: '{ar}' } } }
+      - name: tools
+        label: الأدوات
+        type: object
+        list: { collapsible: { summary: '{name}' } }
+        fields:
+          - { name: name, label: اسم الأداة, type: string, required: true }

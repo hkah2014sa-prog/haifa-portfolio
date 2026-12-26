@@ -1,0 +1,20 @@
+name:
+  en: Kiswat Farah campaign
+  ar: حملة كسوة فرح
+published: true
+kind: event
+order: 14
+affiliation:
+  en: Kiswat Farah Association
+  ar: جمعية كسوة فرح
+roles:
+- title:
+    en: Volunteer
+    ar: متطوعة
+  period:
+    en: Four editions, 2022–2025, 59 hours
+    ar: أربع نسخ، 2022–2025، 59 ساعة
+proof:
+- content/certificates/kiswat-farah-campaign-5-hours.yml
+- content/certificates/kiswat-farah-campaign-20-hours.yml
+logo: /images/organizations/kiswat-farah.png

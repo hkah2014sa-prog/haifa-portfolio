@@ -1,0 +1,67 @@
+title:
+  en: Programs and organizations
+  ar: برامج وجهات
+intro:
+  en: Programs I took part in, and organizations I dealt with through training and events.
+  ar: برامج شاركت فيها، وجهات تعاملت معها في التدريب والفعاليات.
+programs:
+- year: 2026–2027
+  title:
+    en: KAUST Academy
+    ar: أكاديمية كاوست
+  logos:
+  - name:
+      en: KAUST Academy
+      ar: أكاديمية كاوست
+    logo: /images/organizations/kaust-academy.png
+  text:
+    en: 'AI Specialization. Accepted to Stage 2: Introduction to Artificial Intelligence.'
+    ar: 'تخصص الذكاء الاصطناعي. قُبلت في المرحلة الثانية: Introduction to Artificial Intelligence.'
+- year: '2026'
+  title:
+    en: IBM SkillsBuild
+    ar: IBM SkillsBuild
+  logos:
+  - name:
+      en: IBM
+      ar: IBM
+    logo: /images/organizations/ibm.png
+  text:
+    en: AI Experiential Learning Lab. Built CardioTriage and presented it to IBM.
+    ar: مختبر التعلم التجريبي للذكاء الاصطناعي. بنينا CardioTriage وعرضناه أمام IBM.
+- year: '2025'
+  title:
+    en: Consulting Championship
+    ar: Consulting Championship
+  logos:
+  - name:
+      en: Aramco
+      ar: أرامكو
+    logo: /images/organizations/aramco.png
+  - name:
+      en: Deloitte
+      ar: Deloitte
+    logo: /images/organizations/deloitte.png
+  - name:
+      en: EY
+      ar: EY
+    logo: /images/organizations/ey.png
+  - name:
+      en: Roland Berger
+      ar: Roland Berger
+    logo: /images/organizations/roland-berger.png
+  text:
+    en: A championship by Aramco with Deloitte, EY and Roland Berger. Participant.
+    ar: بطولة من أرامكو مع Deloitte وEY وRoland Berger. شاركت فيها.
+- year: '2025'
+  title:
+    en: Droob Camp, Alinma
+    ar: معسكر دروب، الإنماء
+  logos:
+  - name:
+      en: Alinma
+      ar: الإنماء
+    logo: /images/organizations/alinma.png
+  text:
+    en: Part of the preparation and organizing team.
+    ar: شاركت في الإعداد والتنظيم.

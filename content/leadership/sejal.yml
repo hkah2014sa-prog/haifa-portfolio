@@ -1,0 +1,23 @@
+name:
+  en: Sejal Initiative
+  ar: مبادرة سجال
+published: true
+kind: lead
+order: 5
+affiliation:
+  en: Student Partnership Program, King Saud University
+  ar: برنامج الشراكة الطلابية، جامعة الملك سعود
+roles:
+- title:
+    en: Media Committee Leader
+    ar: قائدة اللجنة الإعلامية
+  period:
+    en: March–June 2024
+    ar: مارس – يونيو 2024
+  status: past
+description:
+  en: I received the initiative's Outstanding Leader medal.
+  ar: حصلت من المبادرة على وسام القائد المتميز.
+proof:
+- content/certificates/outstanding-leader-medal-sejal.yml
+logo: /images/organizations/sejal.png

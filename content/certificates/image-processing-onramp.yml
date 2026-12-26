@@ -1,0 +1,13 @@
+name:
+  en: Image Processing Onramp
+  ar: Image Processing Onramp
+issuer:
+  en: MathWorks
+  ar: MathWorks
+year: '2026'
+category: bme
+image: /images/certificates/image-processing-onramp.jpg
+verify_url: https://matlabacademy.mathworks.com/progress/share/certificate.html?id=140d4cec-0b58-490b-8eb0-0b3548c0aa17
+published: true
+order: 2
+featured: true

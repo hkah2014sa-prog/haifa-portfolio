@@ -1,0 +1,21 @@
+name:
+  en: Biomedical Engineering Technology Society
+  ar: جمعية تكنولوجيا الهندسة الطبية
+published: true
+kind: lead
+order: 2
+affiliation:
+  en: Saudi non-profit society
+  ar: جمعية أهلية سعودية غير ربحية
+roles:
+- title:
+    en: Podcast Team Lead
+    ar: قائدة فريق البودكاست
+  period:
+    en: Since 2025
+    ar: منذ 2025
+  status: current
+description:
+  en: I lead the podcast team as part of the society's quality department.
+  ar: أقود فريق البودكاست ضمن قسم الجودة في الجمعية.
+logo: /images/organizations/biomedical-engineering-technology-society.png

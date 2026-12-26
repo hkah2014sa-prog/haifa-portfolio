@@ -1,0 +1,54 @@
+name:
+  en: Haifa Khalid Alhammad
+  ar: هيفاء خالد الحماد
+role:
+  en: Biomedical Engineering student, King Saud University
+  ar: طالبة هندسة طبية حيوية في جامعة الملك سعود
+major:
+  en: Biomedical Engineering
+  ar: الهندسة الطبية الحيوية
+headline:
+  en: Interested in how artificial intelligence is applied in healthcare.
+  ar: مهتمة بتطبيقات الذكاء الاصطناعي في القطاع الصحي.
+about_title:
+  en: About me
+  ar: نبذة عني
+about:
+  en: |-
+    I study Biomedical Engineering at King Saud University and expect to graduate in 2028. I'm interested in how artificial intelligence is applied in healthcare, and my graduation project is about triage of emergency cardiac cases.
+
+    Alongside my studies I have taken part in student initiatives, mostly in media and planning. They taught me how to organize work and share tasks within a team.
+  ar: |-
+    أدرس الهندسة الطبية الحيوية في جامعة الملك سعود، وأتوقع التخرج في 2028. أهتم بتطبيقات الذكاء الاصطناعي في القطاع الصحي، ومشروع تخرجي عن فرز حالات القلب الطارئة.
+
+    إلى جانب الدراسة، شاركت في مبادرات طلابية، أغلبها في الإعلام والتخطيط، وتعلمت منها تنظيم العمل وتوزيع المهام داخل الفريق.
+contact_line:
+  en: Engineering for better health
+  ar: هندسة لصحة أفضل
+degree:
+  en: BSc in Biomedical Engineering
+  ar: بكالوريوس في الهندسة الطبية الحيوية
+university:
+  en: King Saud University, Riyadh
+  ar: جامعة الملك سعود، الرياض
+university_logo: /images/organizations/king-saud-university.png
+graduation: '2028'
+languages:
+  en: Arabic (native), English (professional)
+  ar: العربية (اللغة الأم)، والإنجليزية (مستوى مهني)
+location:
+  en: Riyadh, Saudi Arabia
+  ar: الرياض، المملكة العربية السعودية
+description:
+  en: 'Portfolio of Haifa Khalid Alhammad, Biomedical Engineering student at King Saud University: projects, healthcare AI, leadership and certificates.'
+  ar: 'ملف أعمال هيفاء خالد الحماد، طالبة هندسة طبية حيوية في جامعة الملك سعود: المشاريع، وHealthcare AI، والقيادة، والشهادات.'
+email: hkah2004sa@gmail.com
+phone: +966 54 043 4519
+show_phone: true
+focus:
+  en: Artificial intelligence in healthcare
+  ar: الذكاء الاصطناعي في القطاع الصحي
+linkedin: https://www.linkedin.com/in/haifa-alhammad-5880a92b6/
+github: https://github.com/hkah2014sa-prog
+show_github: false
+cv: /files/Haifa_Khalid_Alhammad_CV.pdf

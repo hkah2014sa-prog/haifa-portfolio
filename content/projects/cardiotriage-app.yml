@@ -1,0 +1,141 @@
+title:
+  en: CardioTriage
+  ar: CardioTriage
+published: true
+featured: false
+order: 2
+logo: /images/projects/hh-biotech.webp
+subtitle:
+  en: AI-Powered Emergency Cardiac Triage, by H & H Biotech
+  ar: AI-Powered Emergency Cardiac Triage، من فريق H & H Biotech
+context:
+  en: Web app, IBM SkillsBuild AI Experiential Learning Lab, 2026
+  ar: تطبيق ويب، مختبر التعلم التجريبي للذكاء الاصطناعي من IBM SkillsBuild‏، 2026
+summary:
+  en: 'A demo web app for emergency teams: it takes symptoms and vital signs by voice or text, estimates cardiac risk, and shows what drove the result.'
+  ar: تطبيق ويب تجريبي لفرق الطوارئ. يستقبل الأعراض والعلامات الحيوية بالصوت أو الكتابة، ويقدّر مستوى الخطورة القلبية، ويوضّح العوامل التي أثّرت في النتيجة.
+cover: /images/projects/overview.jpg
+cover_alt:
+  en: Emergency overview screen with demo patients listed by priority
+  ar: شاشة الطوارئ وفيها مرضى تجريبيون مرتبون حسب الأولوية
+disclaimer:
+  en: A learning-lab demo app that uses synthetic data. It has not been clinically validated or used with patients.
+  ar: تطبيق تجريبي ضمن مختبر تعليمي، ويعمل ببيانات مصطنعة. لم يخضع لتحقق سريري، ولم يُستخدم مع مرضى.
+highlights:
+- title:
+    en: Problem
+    ar: المشكلة
+  text:
+    en: Symptoms and vital signs have to be collected and weighed quickly when a patient arrives.
+    ar: عند وصول المريض، يحتاج الفريق إلى جمع الأعراض والعلامات الحيوية وتقييمها بسرعة.
+- title:
+    en: My part
+    ar: دوري
+  text:
+    en: 'AI and technical lead in a team of two: concept and workflow, risk logic, interface and the presentation to IBM.'
+    ar: 'قائدة الجانب التقني والذكاء الاصطناعي في فريق من طالبتين: الفكرة وسير العمل، ومنطق تقدير الخطورة، والواجهة، والعرض أمام IBM.'
+- title:
+    en: Built with
+    ar: الأدوات المستخدمة
+  text:
+    en: Python, Flask, HTML, CSS, JavaScript, IBM watsonx.ai, IBM Watson Machine Learning
+    ar: Python وFlask وHTML وCSS وJavaScript وIBM watsonx.ai وIBM Watson Machine Learning
+- title:
+    en: Presented
+    ar: العرض
+  text:
+    en: At the lab's closing ceremony, 8 July 2026
+    ar: في الحفل الختامي للمختبر، 8 يوليو 2026
+sections:
+- _block: text
+  heading:
+    en: The problem
+    ar: المشكلة
+  body:
+    en: |-
+      Our pitch focused on four problems in emergency triage:
+
+      - Delays in triage
+      - Information that is scattered or missing
+      - A heavy workload on staff
+      - Risk judgements that differ between people
+    ar: |-
+      ركّزنا في العرض على أربع مشكلات في فرز حالات الطوارئ:
+
+      - التأخر في الفرز
+      - معلومات ناقصة أو موزعة في أكثر من مكان
+      - ضغط العمل على الطاقم
+      - اختلاف تقدير الخطورة من شخص إلى آخر
+- _block: text
+  heading:
+    en: My contribution
+    ar: دوري
+  body:
+    en: |-
+      - Developing the concept and the workflow
+      - Working on the risk logic
+      - Contributing to the interface, which was built with AI assistance
+      - Preparing the presentation and delivering it to IBM
+    ar: |-
+      - تطوير الفكرة وسير العمل
+      - العمل على منطق تقدير الخطورة
+      - المساهمة في الواجهة، وقد بُنيت بمساعدة الذكاء الاصطناعي
+      - إعداد العرض وتقديمه لـ IBM
+- _block: steps
+  heading:
+    en: How it works
+    ar: كيف يعمل
+  items:
+  - title:
+      en: Intake
+      ar: إدخال البيانات
+    text:
+      en: Symptoms and vital signs, by voice or typing.
+      ar: الأعراض والعلامات الحيوية، بالصوت أو الكتابة.
+  - title:
+      en: Assessment
+      ar: التقييم
+    text:
+      en: Rule-based logic written for the demo app, combined with an IBM model. It is not an approved clinical protocol.
+      ar: قواعد برمجية كُتبت للتطبيق التجريبي، ومعها نموذج من IBM. هذه القواعد ليست بروتوكولاً طبياً معتمداً.
+  - title:
+      en: Result
+      ar: النتيجة
+    text:
+      en: A risk level with the factors behind it and suggested next steps, so a clinician can see why and disagree.
+      ar: مستوى الخطورة، والعوامل التي أثّرت فيه، والخطوات المقترحة. بهذا يعرف الممارس الصحي سبب النتيجة، وله أن يختلف معها.
+  - title:
+      en: Follow-up
+      ar: المتابعة
+    text:
+      en: A monitoring screen for vital signs and alerts, shown with demo values.
+      ar: شاشة لمتابعة العلامات الحيوية والتنبيهات، بقيم تجريبية.
+- _block: gallery
+  heading:
+    en: Screens
+    ar: شاشات التطبيق
+  body:
+    en: All names and values in these screens are synthetic demo data.
+    ar: كل الأسماء والقيم في هذه الشاشات تجريبية ومصطنعة.
+  items:
+  - image: /images/projects/admit.jpg
+    alt:
+      en: Admit patient form with voice input in Arabic or English
+      ar: نموذج تسجيل المريض مع الإدخال الصوتي بالعربية أو الإنجليزية
+    caption:
+      en: Patient intake, with voice input in Arabic or English.
+      ar: تسجيل المريض، مع إمكانية الإدخال الصوتي بالعربية أو الإنجليزية.
+  - image: /images/projects/overview.jpg
+    alt:
+      en: Emergency overview with demo patients by risk level
+      ar: شاشة الطوارئ وفيها مرضى تجريبيون حسب مستوى الخطورة
+    caption:
+      en: Emergency overview, sorted by priority.
+      ar: شاشة الطوارئ، والحالات فيها مرتبة حسب الأولوية.
+  - image: /images/projects/monitoring.jpg
+    alt:
+      en: Vital signs of a demo patient
+      ar: العلامات الحيوية لمريض تجريبي
+    caption:
+      en: Vital-sign monitoring screen with demo values.
+      ar: شاشة متابعة العلامات الحيوية بقيم تجريبية.

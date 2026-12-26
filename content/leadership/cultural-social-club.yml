@@ -1,0 +1,18 @@
+name:
+  en: Cultural Social Club
+  ar: النادي الثقافي الاجتماعي
+published: true
+kind: member
+order: 9
+affiliation:
+  en: College of Law and Political Science
+  ar: كلية الحقوق والعلوم السياسية
+roles:
+- title:
+    en: Design team member
+    ar: عضوة في فريق التصميم
+  period:
+    en: March–June 2023
+    ar: مارس – يونيو 2023
+  status: past
+logo: /images/organizations/cultural-social-club.png

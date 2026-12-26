@@ -1,0 +1,19 @@
+name:
+  en: Droob Camp
+  ar: معسكر دروب
+published: true
+kind: event
+order: 11
+affiliation:
+  en: Alinma
+  ar: الإنماء
+roles:
+- title:
+    en: Preparation and organization
+    ar: الإعداد والتنظيم
+  period:
+    en: 16–19 February 2025
+    ar: 16–19 فبراير 2025
+proof:
+- content/certificates/droob-camp-organization.yml
+logo: /images/organizations/alinma.png

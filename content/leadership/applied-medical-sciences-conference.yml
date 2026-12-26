@@ -1,0 +1,19 @@
+name:
+  en: Third International Conference of the College of Applied Medical Sciences
+  ar: مؤتمر كلية العلوم الطبية التطبيقية الدولي الثالث
+published: true
+kind: event
+order: 13
+affiliation:
+  en: King Saud University
+  ar: جامعة الملك سعود
+roles:
+- title:
+    en: Volunteer
+    ar: متطوعة
+  period:
+    en: February 2024, 20 hours
+    ar: فبراير 2024، 20 ساعة
+proof:
+- content/certificates/applied-medical-sciences-international-conference-20-hours.yml
+logo: /images/organizations/applied-medical-sciences-conference.png

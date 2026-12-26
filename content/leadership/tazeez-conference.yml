@@ -1,0 +1,19 @@
+name:
+  en: Tazeez Annual Conference
+  ar: مؤتمر تعزيز السنوي
+published: true
+kind: event
+order: 12
+affiliation:
+  en: Saudi health promotion and education society
+  ar: الجمعية السعودية للتعزيز والتثقيف الصحي
+roles:
+- title:
+    en: Organization
+    ar: التنظيم
+  period:
+    en: 3–5 September 2024, 25 hours
+    ar: 3–5 سبتمبر 2024، 25 ساعة
+proof:
+- content/certificates/tazeez-annual-conference-organization-25-hours.yml
+logo: /images/organizations/tazeez-annual-conference.png

@@ -1,0 +1,10 @@
+# Once a month, proposes newer versions of the GitHub steps used in publish.yml.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      all:
+        patterns: ['*']

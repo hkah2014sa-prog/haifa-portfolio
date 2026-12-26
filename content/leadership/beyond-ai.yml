@@ -1,0 +1,61 @@
+name:
+  en: Beyond AI Initiative
+  ar: مبادرة Beyond AI
+published: true
+kind: lead
+order: 1
+affiliation:
+  en: Center for Advanced Studies in Artificial Intelligence (Thakaa), King Saud University
+  ar: مركز الدراسات المتقدمة في الذكاء الاصطناعي (ذكاء)، جامعة الملك سعود
+roles:
+- title:
+    en: Media Department Lead
+    ar: مسؤولة القسم الإعلامي
+  period:
+    en: Since 2026
+    ar: منذ 2026
+  status: current
+- title:
+    en: Deputy Leader
+    ar: نائبة قائد المبادرة
+  period:
+    en: July–November 2025, when the initiative was founded
+    ar: يوليو – نوفمبر 2025، في بداية تأسيس المبادرة
+  status: past
+description:
+  en: |-
+    An AI education initiative with 85+ members.
+
+    **As Media Department Lead:** I run the content strategy, the weekly newsletter and the posts on X.
+
+    **As Deputy Leader:** I managed the committees and shared out the work, planned the programs through to delivery, and oversaw media and design.
+  ar: |-
+    مبادرة لتعليم الذكاء الاصطناعي، وعدد أعضائها أكثر من 85.
+
+    **مسؤولة القسم الإعلامي:** أعمل على استراتيجية المحتوى، والنشرة الأسبوعية، ومحتوى منصة X.
+
+    **نائبة قائد المبادرة:** أدرت اللجان ووزّعت المهام، وخططت للبرامج وتابعت تنفيذها، وأشرفت على الإعلام والتصميم.
+results_note:
+  en: Results of the whole initiative in Fall 2025, achieved by the team.
+  ar: نتائج المبادرة كاملة في خريف 2025، وهي ثمرة عمل الفريق.
+results:
+- label:
+    en: Beneficiaries
+    ar: مستفيد
+  value: 1.5K+
+- label:
+    en: Programs
+    ar: برنامج
+  value: 13+
+- label:
+    en: Digital reach
+    ar: وصول رقمي
+  value: 450K+
+- label:
+    en: Sponsors
+    ar: راعياً
+  value: '20'
+proof:
+- content/certificates/beyond-ai-appreciation-100-hours.yml
+- content/certificates/volunteering-certificate-beyond-ai-100-hours.yml
+logo: /images/organizations/beyond-ai.png

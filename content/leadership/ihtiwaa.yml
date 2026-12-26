@@ -1,0 +1,18 @@
+name:
+  en: Ihtiwaa Volunteer Foundation
+  ar: مؤسسة احتواء التطوعية
+published: true
+kind: event
+order: 10
+affiliation:
+  en: Volunteer foundation
+  ar: مؤسسة تطوعية
+roles:
+- title:
+    en: Volunteer
+    ar: متطوعة
+  period:
+    en: Since April 2022
+    ar: منذ أبريل 2022
+  status: current
+logo: /images/organizations/ihtiwaa.png

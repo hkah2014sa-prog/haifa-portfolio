@@ -1,0 +1,21 @@
+name:
+  en: Kiffah Initiative
+  ar: مبادرة كفّه
+published: true
+kind: lead
+order: 4
+affiliation:
+  en: Student Partnership Program, King Saud University
+  ar: برنامج الشراكة الطلابية، جامعة الملك سعود
+roles:
+- title:
+    en: Media Committee Leader
+    ar: قائدة اللجنة الإعلامية
+  period:
+    en: August 2024 – May 2025, 165 hours
+    ar: أغسطس 2024 – مايو 2025، 165 ساعة
+  status: past
+description:
+  en: A student initiative that raises public awareness of legal rights and obligations.
+  ar: مبادرة طلابية تعرّف المجتمع بحقوقه والتزاماته النظامية.
+logo: /images/organizations/kiffah.png
