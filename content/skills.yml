@@ -9,6 +9,8 @@ pillars:
     ar: معالجة الصور الطبية
   - en: Control systems
     ar: أنظمة التحكم
+  - en: 3D design in Fusion 360
+    ar: التصميم ثلاثي الأبعاد في Fusion 360
   - en: Health informatics
     ar: المعلوماتية الصحية
   - en: Tissue engineering
@@ -42,6 +44,7 @@ pillars:
 tools:
 - name: Python
 - name: MATLAB
+- name: Fusion 360
 - name: IBM watsonx.ai
 - name: Flask
 - name: n8n

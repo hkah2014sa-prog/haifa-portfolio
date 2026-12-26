@@ -131,7 +131,7 @@
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); lib(scene.dataset.script).then(() => { scene.classList.add('live'); clouds.push(window.Cloud.mount(scene.querySelector('canvas'), { order: ['surface', 'surface'], still: calm })); }).catch(() => scene.classList.remove('live')); } }, { rootMargin: '900px' });
     near.observe(scene);
   }
-  // The ribbons on the cover
+  // The glass line on the cover
   if (cover && gl()) {
     const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
     cover.dataset.script.split(' ').reduce((p, src) => p.then(() => add(src)), Promise.resolve()).then(() => {

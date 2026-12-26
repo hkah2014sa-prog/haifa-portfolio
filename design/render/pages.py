@@ -2,7 +2,7 @@
 import html, json, re, shutil
 from . import figures, strings
 
-LOGOS = {'Python': 'python', 'MATLAB': 'matlab', 'HTML5': 'html5', 'CSS3': 'css3', 'JavaScript': 'javascript', 'Flask': 'flask', 'Git': 'git', 'GitHub': 'github', 'VS Code': 'vscode', 'Figma': 'figma', 'n8n': 'n8n', 'Canva': 'canva', 'IBM watsonx.ai': 'ibm', 'Microsoft Word': 'word', 'Word': 'word', 'Excel': 'excel', 'PowerPoint': 'powerpoint', 'Google Docs': 'googledocs', 'Google Sheets': 'googlesheets'}
+LOGOS = {'Python': 'python', 'MATLAB': 'matlab', 'Fusion 360': 'fusion360', 'Autodesk Fusion': 'fusion360', 'HTML5': 'html5', 'CSS3': 'css3', 'JavaScript': 'javascript', 'Flask': 'flask', 'Git': 'git', 'GitHub': 'github', 'VS Code': 'vscode', 'Figma': 'figma', 'n8n': 'n8n', 'Canva': 'canva', 'IBM watsonx.ai': 'ibm', 'Microsoft Word': 'word', 'Word': 'word', 'Excel': 'excel', 'PowerPoint': 'powerpoint', 'Google Docs': 'googledocs', 'Google Sheets': 'googlesheets'}
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070b1f'/%3E%3Cpath d='M10 8v16M22 8v16M10 16h12' stroke='%23a9b4ff' stroke-width='3' fill='none'/%3E%3C/svg%3E"
 esc = lambda v: html.escape(str(v), quote=True)
 
@@ -89,7 +89,7 @@ class Site:
 <meta property="og:site_name" content="{self.v(p, 'name')}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<meta name="theme-color" content="#f3f3fc">
+<meta name="theme-color" content="#f0f4fb">
 <link rel="alternate" hreflang="{'en' if self.ar else 'ar'}" href="{other}">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{self.up}styles.css">

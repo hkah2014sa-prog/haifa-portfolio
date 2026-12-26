@@ -19,7 +19,7 @@
       float e=smoothstep(0.,1.,g);float cs=cos(spin*o),sn=sin(spin*o);q.xz=mat2(cs,sn,-sn,cs)*q.xz;float ct=cos(.3*o),st=sin(.3*o);q.yz=mat2(ct,st,-st,ct)*q.yz;q.y+=lift*o;float dim=mix(1.,mix(1.,.1,smoothstep(lift-.2,lift-1.3,q.y))*mix(1.,.35,smoothstep(lift+1.95,lift+2.75,q.y)),o);q.xyz*=1.+o*(e-1.)*.6;q.y+=(1.-o)*sea*(.16*sin(q.x*.55+q.z*.6+time*.55)+.08*sin(q.x*1.1-q.z*.4-time*.4));
       v=q.w*dim*(.35+.65*e)*(1.+.22*sin(time*1.7+j*40.));vec3 p=m*q.xyz+t;gl_Position=vec4(p.xy*f,(p.z+30.)*-.02*p.z-.0,-p.z);gl_Position.z=0.;gl_Position.x+=x*gl_Position.w;gl_PointSize=px*(1.3+2.2*q.w)*(13./-p.z);}`;
     const fs = `precision mediump float;varying float v;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
-      vec3 c=v<.5?mix(vec3(.13,.2,.86),vec3(.5,.55,1.),v*2.):mix(vec3(.5,.55,1.),vec3(1.,.98,1.),min((v-.5)*1.6,1.));float o=smoothstep(.5,.05,d)*min(1.,.22+.75*v);gl_FragColor=vec4(c*o,o*.0);}`;
+      vec3 c=v<.5?mix(vec3(.05,.27,.80),vec3(.40,.64,1.),v*2.):mix(vec3(.40,.64,1.),vec3(.96,.985,1.),min((v-.5)*1.6,1.));float o=smoothstep(.5,.05,d)*min(1.,.22+.75*v);gl_FragColor=vec4(c*o,o*.0);}`;
     const pr = gl.createProgram(); for (const [k, x] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(k); gl.shaderSource(o, x); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); gl.attachShader(pr, o); }
     ['a', 'b', 'r'].forEach((n, i) => gl.bindAttribLocation(pr, i, n)); gl.linkProgram(pr); gl.useProgram(pr);
     const U = {}; ['m', 't', 'f', 's', 'g', 'time', 'px', 'x', 'sea', 'spin', 'lift'].forEach(n => U[n] = gl.getUniformLocation(pr, n));

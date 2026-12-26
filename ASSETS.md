@@ -26,13 +26,13 @@ For the open fonts in the table, no credit line is needed on the site. The fonts
 
 ## Tool logos
 
-`design/static/logos/*.svg` come unchanged from Devicon 2.18.0 (MIT, `licenses/Devicon-MIT.txt`). That licence covers the drawings. Word, Excel and PowerPoint icons come from `vscode-icons` (MIT), Google Docs and Sheets from `simple-icons` (CC0), IBM, Oracle and n8n from the `logos` set (CC0), all through `@iconify-json`. Every logo is still a trademark of its owner and appears only to name a tool or an organization.
+`design/static/logos/*.svg` come unchanged from Devicon 2.18.0 (MIT, `licenses/Devicon-MIT.txt`). That licence covers the drawings. Word, Excel and PowerPoint icons come from `vscode-icons` (MIT), Google Docs, Sheets and Autodesk (Fusion 360) from `simple-icons` (CC0), IBM, Oracle and n8n from the `logos` set (CC0), all through `@iconify-json`. Every logo is still a trademark of its owner and appears only to name a tool or an organization.
 
 ## Pictures
 
 | Files | Owner | Status |
 |---|---|---|
-| The ribbons on the cover (`design/static/ribbon.js`) | Drawn for this site in code | No outside model |
+| The liquid-glass heartbeat on the cover (`design/static/glass.webp`, moved by `design/static/ribbon.js`) | Modelled and rendered for this site in Blender. The curve is a drawing, not a patient recording | No outside model |
 | The moving backgrounds (`cloud.js`, CSS), diagrams | Made for this site | No outside material |
 | `images/projects/overview.jpg`, `admit.jpg`, `monitoring.jpg` | H & H Biotech app screenshots, supplied by Haifa | **Confirm** the teammate agrees to publishing them |
 | `images/projects/hh-biotech.webp` | H & H Biotech logo, from the pitch file | **Confirm** who made it and that it may be published |
