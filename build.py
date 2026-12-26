@@ -297,6 +297,31 @@ def collect(problems):
     return data
 
 
+def stamp(out):
+    """Browsers keep old copies of files. A mark taken from the content makes them fetch a file again once it changes."""
+    import hashlib
+    marks = {}
+
+    def mark(path):
+        if path not in marks:
+            text = path.read_bytes()
+            if path.name == 'ribbon.js':
+                text += (out / 'glass.webp').read_bytes()
+            marks[path] = hashlib.sha256(text).hexdigest()[:10]
+        return marks[path]
+
+    files = sorted(out.rglob('*.html'))
+    for f in files:
+        def add(m):
+            goal = (f.parent / m.group(2)).resolve()
+            return '%s="%s?v=%s"' % (m.group(1), m.group(2), mark(goal)) if goal.is_file() else m.group(0)
+        f.write_text(re.sub(r'\b(href|src|data-full|data-script)="((?!https?:|data:)[^"?#:]+\.(?:css|js|jpg|png|webp|svg|pdf))"', add, f.read_text(encoding='utf-8')), encoding='utf-8')
+    version = hashlib.sha256(b''.join(f.read_bytes() for f in files)).hexdigest()[:12]
+    for f in files:
+        f.write_text(f.read_text(encoding='utf-8').replace('<html ', '<html data-version="%s" ' % version, 1), encoding='utf-8')
+    (out / 'version.txt').write_text(version, encoding='utf-8')
+
+
 def check_output(out, problems):
     """Every link, image and section in the finished pages has to exist."""
     from html.parser import HTMLParser
@@ -324,6 +349,7 @@ def check_output(out, problems):
             if re.match(r'(https:|mailto:|tel:|data:)', link):
                 continue
             target, _, anchor = link.partition('#')
+            target = target.partition('?')[0]
             goal = (f.parent / target).resolve() if target else f
             if not goal.is_file():
                 problems.add(f.relative_to(out).as_posix(), '', 'رابط مكسور: %s' % link)
@@ -357,6 +383,7 @@ def build():
         shutil.rmtree(temp, ignore_errors=True)
         temp.mkdir()
         pages.write(data, ROOT, temp)
+        stamp(temp)
         check_output(temp, problems)
         if not problems:
             site = ROOT / 'site'

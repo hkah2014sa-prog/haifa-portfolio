@@ -1,7 +1,7 @@
 // The form on the cover: one line of liquid glass in the shape of a heartbeat. Original work, modelled and rendered for this site (glass.webp).
 // This script keeps the glass moving: it sways, light runs along it, and it gives way a little under the pointer.
 window.Ribbon = { mount(canvas, { still = false } = {}) {
-  const src = new URL('glass.webp', document.querySelector('script[src*="ribbon.js"]').src).href, cover = canvas.closest('.front'), flip = document.documentElement.dir === 'rtl' ? 0 : 1;
+  const own = new URL(document.querySelector('script[src*="ribbon.js"]').src), src = new URL('glass.webp' + own.search, own).href, cover = canvas.closest('.front'), flip = document.documentElement.dir === 'rtl' ? 0 : 1;
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true }); if (!gl) throw 0;
   const vs = 'attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
   const fs = `precision highp float;varying vec2 p;uniform sampler2D g;uniform vec4 crop;uniform vec2 m;uniform float t,flip,k,ratio;

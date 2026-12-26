@@ -1,4 +1,11 @@
 (() => {
+  // If the browser is showing a saved copy from before the last update, fetch the page again, once
+  const root = document.documentElement, here = root.dataset.version, base = document.currentScript.src;
+  if (here && location.protocol !== 'file:') fetch(new URL('version.txt', base), { cache: 'no-store' }).then(r => r.ok ? r.text() : here).then(now => {
+    now = now.trim(); if (now === here || !/^[0-9a-f]{12}$/.test(now) || sessionStorage.getItem('fresh') === now + location.pathname) return;
+    sessionStorage.setItem('fresh', now + location.pathname); return fetch(location.pathname, { cache: 'reload' }).then(() => location.reload());
+  }).catch(() => {});
+
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
   const menu = $('.menu');
   menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
