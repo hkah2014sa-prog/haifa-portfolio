@@ -32,7 +32,7 @@ For the open fonts in the table, no credit line is needed on the site. The fonts
 
 | Files | Owner | Status |
 |---|---|---|
-| The ribbons on the cover (`design/static/ribbon.js`) | Drawn for this site in code | No outside model |
+| The scanner ring and ribbons on the cover (`design/static/ribbon.js`) | Drawn for this site in code | No outside model |
 | The moving backgrounds (`cloud.js`, CSS), diagrams | Made for this site | No outside material |
 | `images/projects/overview.jpg`, `admit.jpg`, `monitoring.jpg` | H & H Biotech app screenshots, supplied by Haifa | **Confirm** the teammate agrees to publishing them |
 | `images/projects/hh-biotech.webp` | H & H Biotech logo, from the pitch file | **Confirm** who made it and that it may be published |
