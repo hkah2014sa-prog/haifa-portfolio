@@ -10,7 +10,7 @@ Checked on 26 December 2026. Font and logo files were compared byte by byte with
 | Manrope | `design/static/fonts/manrope.woff2` | `@fontsource-variable/manrope` 6.0.0 | SIL OFL 1.1, `licenses/Manrope-OFL.txt` |
 | IBM Plex Sans Arabic | `design/static/fonts/ar-*.woff2` | `@fontsource/ibm-plex-sans-arabic` 6.0.0 | SIL OFL 1.1, `licenses/IBM-Plex-Sans-Arabic-OFL.txt`. "Plex" is a reserved name: do not modify the file and keep the name |
 
-Thmanyah Sans (Arabic pages) is **not** open source. Its licence, `licenses/Thmanyah.txt`, allows websites to embed it only inside a packed or obfuscated product and forbids uploading or sharing the font files. So:
+Thmanyah Serif Display and Serif Text (Arabic pages) is **not** open source. Its licence, `licenses/Thmanyah.txt`, allows websites to embed it only inside a packed or obfuscated product and forbids uploading or sharing the font files. So:
 
 - `design/static/type-ar.js` holds the unmodified Regular, Medium and Bold files, packed. It is the only copy allowed here
 - never add the `.otf` files to this repository

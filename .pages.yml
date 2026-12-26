@@ -70,6 +70,7 @@ content:
       - { name: featured, label: مشروع رئيسي (بطاقة داكنة كبيرة), type: boolean, default: false }
       - { name: agent, label: وكيل ذكاء اصطناعي (يظهر في قسم الوكلاء), type: boolean }
       - { name: show_logo, label: إظهار شعار الجهة في بطاقة المشروع, type: boolean }
+      - { name: logo_on_dark, label: نسخة الشعار للخلفية الغامقة (اختياري), type: image, options: { media: images } }
       - { name: order, component: order }
       - { name: context, label: السياق, description: 'مثل: مشروع مقرر، جامعة الملك سعود، 2027', component: line, required: true }
       - name: people

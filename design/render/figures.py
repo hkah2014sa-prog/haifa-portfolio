@@ -9,7 +9,7 @@ def cardio_model(L):
 <div class="out"><span>%s</span><span>%s</span><span>%s</span></div>
 <p class="cap">%s</p></div>''' % (
         L('Planned design: an ECG branch and a clinical branch are fused and classified into Critical, Admitted or Discharged', 'التصميم المقترح: فرع لتخطيط القلب وفرع للبيانات السريرية، يُدمجان ثم تُصنَّف الحالة: حرجة أو تنويم أو خروج'),
-        L('12-lead ECG', 'تخطيط القلب (‎12-lead)'), L('Vital signs, age, sex', 'العلامات الحيوية والعمر والجنس'), L('Clinical network', 'شبكة البيانات السريرية'),
+        L('12‑lead ECG', 'تخطيط القلب (‎12‑lead)'), L('Vital signs, age, sex', 'العلامات الحيوية والعمر والجنس'), L('Clinical network', 'شبكة البيانات السريرية'),
         L('Fusion', 'الدمج'), L('late, gated and joint to be compared', 'سنقارن بين Late وGated وJoint'),
         L('Critical', 'حرجة'), L('Admitted', 'تنويم'), L('Discharged', 'خروج'), L('Planned model design', 'تصميم النموذج المقترح'))
 

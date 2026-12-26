@@ -13,6 +13,7 @@ summary:
   ar: يصف الممارس الصحي العطل بكلماته، فيحدد الوكيل المهندس المسؤول عن الجهاز، ويضع أولوية الإصلاح، ويفتح البلاغ.
 cover_figure: agent_flow
 logo: /images/organizations/thakaa.png
+logo_on_dark: /images/organizations/thakaa-on-dark.png
 show_logo: true
 disclaimer:
   en: A teaching case with fictional hospital data. It is not used in a hospital.

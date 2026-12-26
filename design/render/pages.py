@@ -141,7 +141,7 @@ class Site:
                 visual = '<div class="show figure">' + getattr(figures, x['cover_figure'])(self.L) + '</div>'
             else:
                 visual = f'<figure class="show"><img src="{self.media(x["cover"])}" alt="{v(x, "cover_alt")}" loading="lazy"></figure>'
-            badge = f'<img class="partner" src="{self.media(x["logo"])}" alt="">' if x.get('show_logo') and x.get('logo') else ''
+            badge = f'<img class="partner" src="{self.media(x.get("logo_on_dark") or x["logo"])}" alt="">' if x.get('show_logo') and x.get('logo') else ''
             return f'<article class="project">{visual}<div class="info">{badge}<p class="tag">{v(x, "context")}</p><h3><a href="{href}">{v(x, "title")}</a></h3><p class="lead-line">{lead}</p>{part}{self.people(x)}<a class="btn dark-btn" href="{href}">{t("read")}</a></div></article>'
         cards = ''.join(card(x) for x in d['projects'] if not x.get('agent'))
         g = d['agents']

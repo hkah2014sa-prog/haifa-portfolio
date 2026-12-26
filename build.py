@@ -169,6 +169,7 @@ def check_role(x, problems, certificates):
     c.both(x, 'affiliation')
     c.both(x, 'about', required=False)
     c.media(x.get('logo'), 'logo', required=False)
+    c.media(x.get('logo_on_dark'), 'logo_on_dark', required=False)
     if x.get('kind') not in ('lead', 'member', 'event'):
         c.bad('kind', 'اختاري النوع: منصب قيادي، عضوية، أو تنظيم وتطوع')
     for i, file in enumerate(x.get('proof') or [], 1):

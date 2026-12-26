@@ -67,18 +67,24 @@
       };
       requestAnimationFrame(step);
     };
-    // The figures count up each time they come into view, and again when pointed at.
-    all('.counts > div, .results dl > div').forEach((box, i) => {
-      const el = box.querySelector('dd'), end = el.textContent, m = end.match(/[\d,.]+/); if (!m) return;
-      const goal = parseFloat(m[0].replace(/,/g, '')), places = (m[0].split('.')[1] || '').length; let busy = false;
-      const run = wait => {
-        if (busy) return; busy = true; let from; el.style.minWidth = el.offsetWidth + 'px'; box.classList.add('counting'); el.textContent = end.replace(m[0], (0).toFixed(places));
-        const step = now => { from = from ?? now + wait; const k = Math.max(0, Math.min((now - from) / 1500, 1)), e = k * (2 - k); el.textContent = k === 1 ? end : end.replace(m[0], (goal * e).toFixed(places)); if (k < 1) requestAnimationFrame(step); else { busy = false; box.classList.remove('counting'); } };
-        requestAnimationFrame(step);
-      };
-      const order = [...box.parentElement.children].indexOf(box);
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) run(250 + order * 220); }, { threshold: 1, rootMargin: '-90px 0px -12% 0px' }).observe(box);
-      box.addEventListener('pointerenter', () => run(0));
+    // The figures roll into place each time they come into view, and again when pointed at.
+    // Every digit is a column that slides, so the browser only moves layers and nothing jumps.
+    all('.counts > div, .results dl > div').forEach(box => {
+      const el = box.querySelector('dd'), text = el.textContent, reels = []; if (!/\d/.test(text)) return;
+      const face = document.createElement('span'); face.className = 'reels'; face.setAttribute('aria-hidden', 'true'); face.dir = 'ltr';
+      for (const ch of text) {
+        const cell = document.createElement('span'); face.append(cell); if (!/\d/.test(ch)) { cell.textContent = ch; continue; }
+        const strip = document.createElement('span'), n = +ch + 10; cell.className = 'reel'; strip.className = 'digit-wheel';
+        for (let i = 0; i <= n; i++) { const d = document.createElement('i'); d.textContent = i % 10; strip.append(d); }
+        cell.append(strip); reels.push([strip, n]);
+      }
+      const plain = document.createElement('span'); plain.className = 'sr'; plain.textContent = text; el.replaceChildren(plain, face);
+      const order = [...box.parentElement.children].indexOf(box); let last = 0;
+      const roll = wait => { const now = performance.now(); if (now - last < 1900) return; last = now;
+        reels.forEach(([strip, n], i) => strip.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(0,${(-n * 1.2).toFixed(1)}em,0)` }], { duration: 1500 + i * 180, delay: wait, easing: 'cubic-bezier(.22,.9,.24,1)', fill: 'both' })); };
+      reels.forEach(([strip, n]) => strip.style.transform = `translate3d(0,${(-n * 1.2).toFixed(1)}em,0)`);
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) roll(order * 140); }, { threshold: .9, rootMargin: '-80px 0px -10% 0px' }).observe(box);
+      box.addEventListener('pointerenter', () => roll(0));
     });
     const groups = ['.head', '.project', '.soon > li', '.tell', '.counts', '.columns > div', '.kit', '.results', '.clubs > li', '.told > li', '.tabs', '.certs > li', '.growth > div', '.timeline > li', '.kind > h2', '.exp', '.glance4 > div', 'article > section', '.cards > div', '.fx', '.funnel > li', 'footer h2', 'footer .reach > li', 'footer .actions'];
     const io = new IntersectionObserver(es => es.forEach(e => {
