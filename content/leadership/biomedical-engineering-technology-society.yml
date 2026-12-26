@@ -7,6 +7,9 @@ order: 2
 affiliation:
   en: Saudi non-profit society
   ar: جمعية أهلية سعودية غير ربحية
+about:
+  en: A non-profit society that trains and supports biomedical engineers and raises awareness of the safe use of medical products.
+  ar: جمعية غير ربحية تدرّب مختصي الهندسة الطبية وتدعمهم، وتوعّي بالاستخدام الآمن للمنتجات الطبية.
 roles:
 - title:
     en: Podcast Team Lead

@@ -5,8 +5,11 @@ published: true
 kind: lead
 order: 1
 affiliation:
-  en: Center for Advanced Studies in Artificial Intelligence (Thakaa), King Saud University
+  en: AI Center of Advanced Studies (Thakaa), King Saud University
   ar: مركز الدراسات المتقدمة في الذكاء الاصطناعي (ذكاء)، جامعة الملك سعود
+about:
+  en: A student-led community initiative that helps students of every major understand AI and use it.
+  ar: مبادرة مجتمعية يقودها الطلاب، تساعد طلاب كل التخصصات على فهم الذكاء الاصطناعي وتطبيقه.
 roles:
 - title:
     en: Media Department Lead
@@ -24,13 +27,13 @@ roles:
   status: past
 description:
   en: |-
-    An AI education initiative with 85+ members.
+    The initiative has 85+ members.
 
     **As Media Department Lead:** I run the content strategy, the weekly newsletter and the posts on X.
 
     **As Deputy Leader:** I managed the committees and shared out the work, planned the programs through to delivery, and oversaw media and design.
   ar: |-
-    مبادرة لتعليم الذكاء الاصطناعي، وعدد أعضائها أكثر من 85.
+    عدد أعضاء المبادرة أكثر من 85.
 
     **مسؤولة القسم الإعلامي:** أعمل على استراتيجية المحتوى، والنشرة الأسبوعية، ومحتوى منصة X.
 

@@ -6,12 +6,14 @@ featured: false
 agent: true
 order: 3
 context:
-  en: AI agent prepared for a Thakaa Center workshop, King Saud University, 2026
-  ar: وكيل ذكاء اصطناعي لورشة مركز ذكاء في جامعة الملك سعود، 2026
+  en: Workshop with the AI Center of Advanced Studies (Thakaa), King Saud University, December 2026
+  ar: ورشة مع مركز الدراسات المتقدمة في الذكاء الاصطناعي (ذكاء)، جامعة الملك سعود، ديسمبر 2026
 summary:
   en: A nurse or technician describes a fault in plain words. The agent finds the engineer responsible for the device, sets the priority and opens the ticket.
   ar: يصف الممارس الصحي العطل بكلماته، فيحدد الوكيل المهندس المسؤول عن الجهاز، ويضع أولوية الإصلاح، ويفتح البلاغ.
 cover_figure: agent_flow
+logo: /images/organizations/thakaa.png
+show_logo: true
 disclaimer:
   en: A teaching case with fictional hospital data. It is not used in a hospital.
   ar: حالة تعليمية ببيانات مستشفى افتراضية، ولا تُستخدم في مستشفى.
@@ -26,8 +28,8 @@ highlights:
     en: My part
     ar: دوري
   text:
-    en: I built the workflow in n8n and wrote the rules the agent follows, with AI guidance.
-    ar: بنيت سير العمل في n8n وكتبت القواعد التي يتبعها الوكيل، بمساعدة الذكاء الاصطناعي.
+    en: I helped build the agent with the center, then explained the case to the students and helped them solve it.
+    ar: شاركت في بناء الوكيل مع المركز، ثم شرحت الحالة للطلاب والطالبات وساعدتهم على حلها.
 - title:
     en: Built with
     ar: الأدوات المستخدمة
@@ -35,11 +37,11 @@ highlights:
     en: n8n, Google Gemini, Google Sheets
     ar: n8n وGoogle Gemini وGoogle Sheets
 - title:
-    en: Used for
-    ar: الغرض منه
+    en: The workshop
+    ar: الورشة
   text:
-    en: Prepared for a hands-on workshop for Biomedical Engineering students
-    ar: أُعدّ لورشة تطبيقية لطالبات وطلاب الهندسة الطبية الحيوية
+    en: 6 and 7 December 2026, for three groups of students
+    ar: 6 و7 ديسمبر 2026، لثلاث مجموعات من الطلاب والطالبات
 sections:
 - _block: figure
   heading:
@@ -49,6 +51,47 @@ sections:
     en: The agent must read the data before it decides. It never picks an engineer from memory.
     ar: يجب أن يقرأ الوكيل البيانات قبل أن يقرر، ولا يختار مهندساً من ذاكرته.
   figure: agent_flow
+- _block: gallery
+  heading:
+    en: The workflow in n8n
+    ar: سير العمل في n8n
+  body:
+    en: The chat message reaches the agent. Gemini reads it, and the agent uses three tools on Google Sheets to read the devices, read the engineers and save the ticket.
+    ar: تصل رسالة المحادثة إلى الوكيل، ويقرؤها Gemini، ثم يستخدم الوكيل ثلاث أدوات على Google Sheets لقراءة الأجهزة، وقراءة المهندسين، وحفظ التذكرة.
+  items:
+  - image: /images/projects/agent-workflow.jpg
+    alt:
+      en: n8n workflow with a chat trigger, an AI agent, Gemini, memory, three Google Sheets tools and two evaluation steps
+      ar: سير عمل في n8n فيه رسالة المحادثة والوكيل وGemini والذاكرة وثلاث أدوات من Google Sheets وخطوتا تقييم
+    caption:
+      en: The full workflow, including the evaluation steps.
+      ar: سير العمل كاملاً مع خطوات التقييم.
+- _block: steps
+  heading:
+    en: One report, step by step
+    ar: مثال على بلاغ واحد
+  body:
+    en: 'The report: “The ventilator in ICU bed 4 keeps alarming and no air is reaching the patient.”'
+    ar: 'البلاغ: «جهاز التنفس في سرير 4 بالعناية يعطي إنذاراً مستمراً، ولا يصل الهواء إلى المريض.»'
+  items:
+  - title:
+      en: The device
+      ar: الجهاز
+    text:
+      en: A ventilator. It belongs to the ICU specialty and it is life-critical.
+      ar: جهاز تنفس، يتبع تخصص العناية المركزة، ومرتبط بحياة المريض.
+  - title:
+      en: The engineer
+      ar: المهندس
+    text:
+      en: There are two ICU engineers. One is off shift, so the agent picks the one on shift.
+      ar: فيه مهندسان للعناية المركزة، وأحدهما خارج المناوبة، فيختار الوكيل المناوب.
+  - title:
+      en: The ticket
+      ar: التذكرة
+    text:
+      en: Critical priority, mechanical fault, response in 15 minutes and repair in 4 hours.
+      ar: أولوية حرجة، وعطل ميكانيكي، والاستجابة خلال 15 دقيقة، والإصلاح خلال 4 ساعات.
 - _block: steps
   heading:
     en: From report to ticket
@@ -108,3 +151,35 @@ sections:
   body:
     en: 'Ten reports with known answers go through the agent. Three things are scored: the engineer, the priority and the fault type.'
     ar: 'نمرر على الوكيل عشرة بلاغات معروفة الإجابة، ونقيس ثلاثة أشياء: اختيار المهندس، والأولوية، ونوع العطل.'
+- _block: cards
+  heading:
+    en: The workshop in four levels
+    ar: الورشة في أربعة مستويات
+  body:
+    en: Each team started from an empty workflow and built the agent level by level. No coding was needed.
+    ar: بدأ كل فريق من سير عمل فارغ، وبنى الوكيل مستوى بعد مستوى، بدون كتابة كود.
+  items:
+  - title:
+      en: 1. Assign
+      ar: 1. التكليف
+    text:
+      en: Pick the right engineer and save the ticket.
+      ar: اختيار المهندس المناسب وحفظ التذكرة.
+  - title:
+      en: 2. Classify
+      ar: 2. التصنيف
+    text:
+      en: Set the priority and the fault type.
+      ar: تحديد الأولوية ونوع العطل.
+  - title:
+      en: 3. Time
+      ar: 3. الوقت
+    text:
+      en: Set the response and repair times.
+      ar: تحديد وقت الاستجابة ووقت الإصلاح.
+  - title:
+      en: 4. Evaluate
+      ar: 4. التقييم
+    text:
+      en: Measure accuracy on ten known cases.
+      ar: قياس الدقة على عشر حالات معروفة الإجابة.

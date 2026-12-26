@@ -7,6 +7,9 @@ order: 10
 affiliation:
   en: Volunteer foundation
   ar: مؤسسة تطوعية
+about:
+  en: Founded in Riyadh in 1433 H. It helps families in need with clothing, Ramadan food baskets and school supplies.
+  ar: تأسست في الرياض عام 1433هـ، وتساعد الأسر المحتاجة بالكسوة والسلال الرمضانية والمستلزمات المدرسية.
 roles:
 - title:
     en: Volunteer

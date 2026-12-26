@@ -67,11 +67,23 @@
       };
       requestAnimationFrame(step);
     };
+    // The figures count up each time they come into view, and again when pointed at.
+    all('.counts > div, .results dl > div').forEach((box, i) => {
+      const el = box.querySelector('dd'), end = el.textContent, m = end.match(/[\d,.]+/); if (!m) return;
+      const goal = parseFloat(m[0].replace(/,/g, '')), places = (m[0].split('.')[1] || '').length; let busy = false;
+      const run = wait => {
+        if (busy) return; busy = true; let from; el.style.minWidth = el.offsetWidth + 'px'; box.classList.add('counting'); el.textContent = end.replace(m[0], (0).toFixed(places));
+        const step = now => { from = from ?? now + wait; const k = Math.max(0, Math.min((now - from) / 1500, 1)), e = k * (2 - k); el.textContent = k === 1 ? end : end.replace(m[0], (goal * e).toFixed(places)); if (k < 1) requestAnimationFrame(step); else { busy = false; box.classList.remove('counting'); } };
+        requestAnimationFrame(step);
+      };
+      const order = [...box.parentElement.children].indexOf(box);
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) run(250 + order * 220); }, { threshold: 1, rootMargin: '-90px 0px -12% 0px' }).observe(box);
+      box.addEventListener('pointerenter', () => run(0));
+    });
     const groups = ['.head', '.project', '.soon > li', '.tell', '.counts', '.columns > div', '.kit', '.results', '.clubs > li', '.told > li', '.tabs', '.certs > li', '.growth > div', '.timeline > li', '.kind > h2', '.exp', '.glance4 > div', 'article > section', '.cards > div', '.fx', '.funnel > li', 'footer h2', 'footer .reach > li', 'footer .actions'];
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target); e.target.classList.add('in-view');
-      e.target.matches('.counts') && e.target.querySelectorAll('dd').forEach(count);
       e.target.matches('.funnel > li') && count(e.target.querySelector('b'));
     }), { threshold: .12, rootMargin: '0px 0px -7% 0px' });
     all(groups.join()).forEach(el => {

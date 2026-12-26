@@ -7,6 +7,9 @@ order: 4
 affiliation:
   en: Student Partnership Program, King Saud University
   ar: برنامج الشراكة الطلابية، جامعة الملك سعود
+about:
+  en: A student initiative that makes legal information simple, so people know their rights and obligations.
+  ar: مبادرة حقوقية طلابية تبسّط المعلومة القانونية، ليعرف كل فرد حقوقه والتزاماته.
 roles:
 - title:
     en: Media Committee Leader
@@ -15,7 +18,4 @@ roles:
     en: August 2024 – May 2025, 165 hours
     ar: أغسطس 2024 – مايو 2025، 165 ساعة
   status: past
-description:
-  en: A student initiative that raises public awareness of legal rights and obligations.
-  ar: مبادرة طلابية تعرّف المجتمع بحقوقه والتزاماته النظامية.
 logo: /images/organizations/kiffah.png

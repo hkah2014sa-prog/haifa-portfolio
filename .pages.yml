@@ -69,6 +69,7 @@ content:
       - { name: published, component: published }
       - { name: featured, label: مشروع رئيسي (بطاقة داكنة كبيرة), type: boolean, default: false }
       - { name: agent, label: وكيل ذكاء اصطناعي (يظهر في قسم الوكلاء), type: boolean }
+      - { name: show_logo, label: إظهار شعار الجهة في بطاقة المشروع, type: boolean }
       - { name: order, component: order }
       - { name: context, label: السياق, description: 'مثل: مشروع مقرر، جامعة الملك سعود، 2027', component: line, required: true }
       - name: people
@@ -76,6 +77,7 @@ content:
         type: object
         list: { collapsible: { collapsed: true, summary: '{role.ar}: {name.ar}' } }
         fields:
+          - { name: name_stretched, label: الاسم العربي بالمط (للعنوان الكبير فقط), type: string }
           - { name: role, label: الصفة, description: 'مثل: الفريق، المشرف', component: line, required: true }
           - { name: name, label: الاسم, description: كل اسم في سطر, component: paragraph, required: true }
       - { name: subtitle, label: عنوان فرعي (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
@@ -225,6 +227,7 @@ content:
         options: { values: [{ value: lead, label: منصب قيادي }, { value: member, label: عضوية }, { value: event, label: تنظيم أو تطوع }] }
       - { name: logo, label: الشعار (اختياري), type: image, options: { media: images } }
       - { name: affiliation, label: تتبع لمن, description: 'مثل: برنامج الشراكة الطلابية، جامعة الملك سعود', component: line, required: true }
+      - { name: about, label: وصف قصير للجهة (وش هي), component: paragraph }
       - { name: order, component: order }
       - name: roles
         label: المناصب (الأحدث أول)

@@ -7,6 +7,9 @@ order: 12
 affiliation:
   en: Saudi health promotion and education society
   ar: الجمعية السعودية للتعزيز والتثقيف الصحي
+about:
+  en: A conference on improving public health, held at King Saud University.
+  ar: مؤتمر عن تعزيز الصحة العامة، أقيم في جامعة الملك سعود.
 roles:
 - title:
     en: Organization

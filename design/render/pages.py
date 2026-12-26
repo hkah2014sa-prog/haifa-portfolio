@@ -141,7 +141,8 @@ class Site:
                 visual = '<div class="show figure">' + getattr(figures, x['cover_figure'])(self.L) + '</div>'
             else:
                 visual = f'<figure class="show"><img src="{self.media(x["cover"])}" alt="{v(x, "cover_alt")}" loading="lazy"></figure>'
-            return f'<article class="project">{visual}<div class="info"><p class="tag">{v(x, "context")}</p><h3><a href="{href}">{v(x, "title")}</a></h3><p class="lead-line">{lead}</p>{part}{self.people(x)}<a class="btn dark-btn" href="{href}">{t("read")}</a></div></article>'
+            badge = f'<img class="partner" src="{self.media(x["logo"])}" alt="">' if x.get('show_logo') and x.get('logo') else ''
+            return f'<article class="project">{visual}<div class="info">{badge}<p class="tag">{v(x, "context")}</p><h3><a href="{href}">{v(x, "title")}</a></h3><p class="lead-line">{lead}</p>{part}{self.people(x)}<a class="btn dark-btn" href="{href}">{t("read")}</a></div></article>'
         cards = ''.join(card(x) for x in d['projects'] if not x.get('agent'))
         g = d['agents']
         soon = ''.join(f'<li><span class="orbit" aria-hidden="true"><i></i><i></i><i></i></span><h3>{v(i, "title")}</h3><p>{t("soon")}</p></li>' for i in g.get('soon') or [])
@@ -156,10 +157,10 @@ class Site:
         led = [x for x in d['leadership'] if x['kind'] == 'lead']
         top = next((x for x in led if x.get('results')), None)
         # the path runs in time: oldest first, the initiative with results last
-        stops = ''.join(f'<li>{self.mark(x)}<div><span>{v(r, "period")}</span><h3>{v(r, "title")}</h3><p>{v(x, "name")}</p></div></li>' for x in reversed(led) if x is not top for r in x.get('roles') or [])
+        stops = ''.join(f'<li>{self.mark(x)}<div><span>{v(r, "period")}</span><h3>{v(r, "title")}</h3><p>{v(x, "name")}</p>{self.about(x)}</div></li>' for x in reversed(led) if x is not top for r in x.get('roles') or [])
         if top:
             lines = ''.join(f'<h3>{v(r, "title")}</h3><span>{v(r, "period")}</span>' for r in reversed(top.get('roles') or []))
-            stops += f'<li>{self.mark(top)}<div>{lines}<p>{v(top, "name")}</p></div></li>'
+            stops += f'<li>{self.mark(top)}<div>{lines}<p>{v(top, "name")}</p>{self.about(top)}</div></li>'
         o = d['organizations']
         marks = lambda i: ''.join(f'<img src="{self.media(l["logo"])}" alt="{v(l, "name")}" loading="lazy">' for l in i.get('logos') or [])
         programs = ''.join(f'<li><div class="of-program n{len(i.get("logos") or [])}">{marks(i)}</div><span dir="ltr">{esc(i.get("year") or "")}</span><h3>{v(i, "title")}</h3><p>{v(i, "text")}</p></li>' for i in o.get('programs') or [])
@@ -175,11 +176,13 @@ class Site:
         used = [k for k in strings.CATEGORIES if any(c['category'] == k for c in home_certs)]
         tabs = f'<button type="button" data-cat="best" aria-pressed="true">{t("best")}</button>' if best else ''
         tabs += ''.join('<button type="button" data-cat="%s" aria-pressed="%s">%s (%d)</button>' % (k, 'true' if i == 0 and not best else 'false', self.L(*strings.CATEGORIES[k]), sum(c['category'] == k for c in home_certs)) for i, k in enumerate(used))
+        # the stretched spelling is only for the eye; search and screen readers get the plain name
+        stretched = f'<span class="sr">{v(p, "name")}</span><span aria-hidden="true">{esc(p["name_stretched"])}</span>' if self.ar and p.get('name_stretched') else v(p, 'name')
         about = self.raw(p, 'about').strip().split('\n\n', 1)
         counts = [(len(d['projects']), t('count_projects')), (len(led), t('count_roles')), (len(d['leadership']), t('count_joined'))]
         numbers = ''.join(f'<div><dd>{n}</dd><dt>{label}</dt></div>' for n, label in counts)
         body = f'''<section class="front" id="cover" data-script="{self.up}ribbon.js"><div class="stage" aria-hidden="true"><canvas></canvas></div>
-<div class="wrap"><div class="hello"><h1>{v(p, 'name')}</h1><p class="grad">{v(p, 'major')}</p>
+<div class="wrap"><div class="hello"><h1>{stretched}</h1><p class="grad">{v(p, 'major')}</p>
 <div class="actions"><a class="btn dark-btn" href="#work">{t('see_work')}</a>{self.cv('btn glass')}</div></div>
 <dl class="facts-bar"><div><dt>{t('university')}</dt><dd>{v(p, 'university')}</dd></div><div><dt>{t('focus')}</dt><dd>{v(p, 'focus')}</dd></div><div><dt>{t('graduation')}</dt><dd>{esc(p['graduation'])}</dd></div></dl></div>
 <button type="button" class="motion" id="motion" hidden data-play="{t('play')}">{t('pause')}</button></section>
@@ -270,6 +273,9 @@ class Site:
             return f'<span class="mark"><img src="{self.media(x["logo"])}" alt="" loading="lazy"></span>'
         return f'<span class="mark letter" aria-hidden="true">{self.v(x, "name")[:1]}</span>'
 
+    def about(self, x):
+        return f'<p class="what">{self.v(x, "about")}</p>' if x.get('about') else ''
+
     def terms(self, x):
         out = ''
         for r in x.get('roles') or []:
@@ -286,14 +292,14 @@ class Site:
             if not entries:
                 continue
             if kind != 'lead':
-                rows = ''.join(f'<li>{self.mark(x)}<h3>{v(x, "name")}</h3><p class="of">{v(x, "affiliation")}</p>' + ''.join(f'<p>{v(r, "title")}</p><span>{v(r, "period")}</span>' for r in x.get('roles') or []) + (f'<p class="proofs">{self.proofs(x)}</p>' if self.proofs(x) else '') + '</li>' for x in entries)
+                rows = ''.join(f'<li>{self.mark(x)}<h3>{v(x, "name")}</h3><p class="of">{v(x, "affiliation")}</p>' + self.about(x) + ''.join(f'<p>{v(r, "title")}</p><span>{v(r, "period")}</span>' for r in x.get('roles') or []) + (f'<p class="proofs">{self.proofs(x)}</p>' if self.proofs(x) else '') + '</li>' for x in entries)
                 body += f'<section class="kind of-{kind}"><h2>{t("kind_" + kind)}</h2><ul class="clubs many">{rows}</ul></section>'
                 continue
             rows = ''
             for x in entries:
                 stats = self.stats(x)
                 proof = self.proofs(x)
-                rows += f'<article class="exp"><div class="org">{self.mark(x)}<h3>{v(x, "name")}</h3><p>{v(x, "affiliation")}</p></div><div>{self.terms(x)}{rich(self.raw(x, "description"))}{f"<p class=proofs>{proof}</p>" if proof else ""}</div>{stats}</article>'
+                rows += f'<article class="exp"><div class="org">{self.mark(x)}<h3>{v(x, "name")}</h3><p>{v(x, "affiliation")}</p></div><div>{self.terms(x)}{self.about(x)}{rich(self.raw(x, "description"))}{f"<p class=proofs>{proof}</p>" if proof else ""}</div>{stats}</article>'
             body += f'<section class="kind of-{kind}"><h2>{t("kind_" + kind)}</h2>{rows}</section>'
         # a certificate that no role refers to is still listed
         used = {f for x in self.d['leadership'] for f in x.get('proof') or []}

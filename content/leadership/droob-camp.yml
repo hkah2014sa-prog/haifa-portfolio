@@ -7,6 +7,9 @@ order: 11
 affiliation:
   en: Alinma
   ar: الإنماء
+about:
+  en: A learning camp by Alinma that builds participants' skills.
+  ar: معسكر تعليمي من الإنماء لتعزيز مهارات المشاركين.
 roles:
 - title:
     en: Preparation and organization

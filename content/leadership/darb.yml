@@ -7,6 +7,9 @@ order: 3
 affiliation:
   en: Student Partnership Program, King Saud University
   ar: برنامج الشراكة الطلابية، جامعة الملك سعود
+about:
+  en: A student initiative that builds marketing skills through workshops and case studies from companies.
+  ar: مبادرة طلابية تطوّر مهارات التسويق بورش عمل وحالات دراسية من الشركات.
 roles:
 - title:
     en: Media Committee Leader
@@ -15,7 +18,4 @@ roles:
     en: January–March 2025
     ar: يناير – مارس 2025
   status: past
-description:
-  en: A student initiative that develops business marketing skills.
-  ar: مبادرة طلابية لتطوير مهارات التسويق في مجال الأعمال.
 logo: /images/organizations/darb.png

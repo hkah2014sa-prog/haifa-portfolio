@@ -167,6 +167,7 @@ def check_role(x, problems, certificates):
     c.both(x, 'description', required=False)
     c.both(x, 'results_note', required=bool(x.get('results')))
     c.both(x, 'affiliation')
+    c.both(x, 'about', required=False)
     c.media(x.get('logo'), 'logo', required=False)
     if x.get('kind') not in ('lead', 'member', 'event'):
         c.bad('kind', 'اختاري النوع: منصب قيادي، عضوية، أو تنظيم وتطوع')
