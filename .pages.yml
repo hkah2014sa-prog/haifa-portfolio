@@ -127,6 +127,8 @@ content:
                 fields:
                   - { name: image, label: الصورة, type: image, required: true, options: { media: images } }
                   - { name: video, label: مسار فيديو mp4 (اختياري), type: string }
+                  - { name: video_ar, label: مسار فيديو mp4 للصفحة العربية (اختياري), type: string }
+                  - { name: image_ar, label: صورة الفيديو للصفحة العربية (اختياري), type: image, options: { media: images } }
                   - { name: alt, label: وصف الصورة, component: line, required: true }
                   - { name: caption, label: التعليق تحت الصورة (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
           - name: steps

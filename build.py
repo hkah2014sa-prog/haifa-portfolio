@@ -139,9 +139,11 @@ def check_project(p, problems):
             sub = '%sitem %d › ' % (at, n)
             if kind == 'gallery':
                 c.media(item.get('image'), sub + 'image')
-                film = str(item.get('video') or '').lstrip('/')
-                if film and not (film.startswith('images/') and film.endswith('.mp4') and '..' not in film and (ROOT / film).is_file()):
-                    c.bad(sub + 'video', 'الفيديو لازم يكون ملف mp4 موجود داخل /images/')
+                c.media(item.get('image_ar'), sub + 'image_ar', required=False)
+                for key in ('video', 'video_ar'):
+                    film = str(item.get(key) or '').lstrip('/')
+                    if film and not (film.startswith('images/') and film.endswith('.mp4') and '..' not in film and (ROOT / film).is_file()):
+                        c.bad(sub + key, 'الفيديو لازم يكون ملف mp4 موجود داخل /images/')
                 c.both(item, 'alt', sub)
                 c.both(item, 'caption', sub, required=False)
             elif kind == 'bars':

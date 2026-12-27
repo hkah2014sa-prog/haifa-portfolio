@@ -18,6 +18,7 @@ award:
   en: Won best project
   ar: فاز بأفضل مشروع
 cover_full: true
+cover_home_only: true
 cover: /images/projects/cardiotriage-pitch.jpg
 cover_alt:
   en: Cover of the CardioTriage pitch, with an ambulance outside an emergency department and an illustrative patient screen
@@ -51,6 +52,21 @@ highlights:
     en: At the lab's closing ceremony, 8 July 2026, where it won best project
     ar: في الحفل الختامي للمختبر، 8 يوليو 2026، وفاز بأفضل مشروع
 sections:
+- _block: gallery
+  heading:
+    en: See it work
+    ar: شاهد التطبيق
+  body:
+    en: One patient from intake to monitoring, in 46 seconds. The data is synthetic and there is no sound.
+    ar: حالة واحدة من الإدخال إلى المراقبة في 46 ثانية. البيانات مصطنعة، والفيديو بلا صوت.
+  items:
+  - image: /images/projects/cardiotriage-demo-en.jpg
+    image_ar: /images/projects/cardiotriage-demo-ar.jpg
+    video: /images/projects/cardiotriage-demo-en.mp4
+    video_ar: /images/projects/cardiotriage-demo-ar.mp4
+    alt:
+      en: Film of the CardioTriage app, showing patient intake, the risk level with its reasons, and the monitoring screen
+      ar: فيديو لتطبيق CardioTriage يوضح إدخال الحالة ومستوى الخطورة مع الأسباب وشاشة المراقبة
 - _block: text
   heading:
     en: The problem

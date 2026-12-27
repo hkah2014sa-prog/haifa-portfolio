@@ -230,7 +230,8 @@ class Site:
             mark = f'<u style="inset-inline-start:{s["reference"] / top * 100:.1f}%"></u>' if isinstance(s.get('reference'), (int, float)) else ''
             inner = '<ul class="funnel">' + ''.join(f'<li><div><span>{v(x, "label")}</span><b dir="ltr">{show(x["value"])}</b></div><div class="track"><i style="width:{x["value"] / top * 100:.1f}%"></i>{mark}</div></li>' for x in items) + '</ul>'
         elif kind == 'gallery':
-            film = lambda x: f'<video src="{self.media(x["video"])}" poster="{self.media(x["image"])}" aria-label="{v(x, "alt")}" muted loop playsinline controls preload="metadata"></video>' if x.get('video') else f'<img src="{self.media(x["image"])}" alt="{v(x, "alt")}" loading="lazy">'
+            pick = lambda x, k: (self.ar and x.get(k + '_ar')) or x[k]
+            film = lambda x: f'<video src="{self.media(pick(x, "video"))}" poster="{self.media(pick(x, "image"))}" aria-label="{v(x, "alt")}" muted loop playsinline controls preload="metadata"></video>' if x.get('video') else f'<img src="{self.media(x["image"])}" alt="{v(x, "alt")}" loading="lazy">'
             inner = ''.join(f'<figure class="shot">{film(x)}' + (f'<figcaption>{v(x, "caption")}</figcaption>' if v(x, 'caption') else '') + '</figure>' for x in items)
         elif kind == 'figure':
             inner = getattr(figures, s['figure'])(self.L)
