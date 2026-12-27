@@ -42,7 +42,7 @@ CASES = [
     ('English text missing', edit(APP, r"(summary:\n  en: )[^\n]*", r"\1''"), False, 'summary: النص الإنجليزي ناقص'),
     ('Arabic missing in a hidden project', both(NO_ARABIC, edit(APP, 'published: true', 'published: false')), True, None),
     ('picture deleted', lambda r: (r / 'images/projects/admit.jpg').unlink(), False, 'الملف مو موجود'),
-    ('picture name with wrong capital letter', edit(APP, 'cover: /images/projects/overview', 'cover: /images/projects/Overview'), False, 'الملف مو موجود'),
+    ('picture name with wrong capital letter', edit(APP, 'cover: /images/projects/cardiotriage-pitch', 'cover: /images/projects/Cardiotriage-pitch'), False, 'الملف مو موجود'),
     ('damaged picture', lambda r: (r / 'images/projects/admit.jpg').write_text('x'), False, 'الصورة تالفة'),
     ('picture without a description', edit(APP, r'cover_alt:\n  en: [^\n]*\n  ar: [^\n]*\n', ''), False, 'cover_alt'),
     ('project without a picture', edit(APP, r'cover: [^\n]*\n', ''), False, 'الصورة ناقصة'),
