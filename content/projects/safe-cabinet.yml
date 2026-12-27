@@ -18,8 +18,8 @@ cover_alt:
   en: Blue glass arches with rounded edges, one inside the other
   ar: أقواس زجاجية زرقاء بحواف منحنية، متداخلة واحدة داخل الأخرى
 disclaimer:
-  en: A course design project. The figures on this page are design targets, not test results.
-  ar: مشروع تصميم لمقرر جامعي. الأرقام في هذه الصفحة أهداف تصميم، وليست نتائج اختبار.
+  en: A course design project that has not been built or tested. The figures on this page are design targets.
+  ar: مشروع تصميم لمقرر جامعي لم يُصنّع ولم يُختبر، والأرقام في هذه الصفحة أهداف تصميم.
 highlights:
 - title:
     en: Problem
@@ -71,11 +71,17 @@ sections:
       en: The front is open, and the top and edges are rounded.
       ar: الواجهة مفتوحة، والسطح العلوي والحواف منحنية.
   - title:
-      en: Hard to take apart
-      ar: صعبة الفك
+      en: Hangers that give way
+      ar: معاليق تنثني تحت الحمل
     text:
-      en: The body is specified as one moulded piece with the shelves built in.
-      ar: حددنا في المواصفات أن يكون الهيكل قطعة واحدة مصبوبة، والأرفف جزءاً منه.
+      en: Clothes hangers slot into the upper part. They are designed to bend under a heavy load, and there is nothing to tie around.
+      ar: تدخل المعاليق في القطعة العلوية، وصُممت لتنثني تحت الحمل الثقيل، ولا يوجد ما يمكن الربط حوله.
+  - title:
+      en: Fixed to the wall and floor
+      ar: مثبتة بالجدار والأرض
+    text:
+      en: Screws hold the cabinet in place where patients cannot reach them, so it cannot be moved or taken apart.
+      ar: تثبتها براغٍ لا يصل إليها المريض، فلا يمكن تحريكها أو فكها.
   - title:
       en: Easy to clean
       ar: سهلة التنظيف
@@ -101,7 +107,7 @@ sections:
       ar: المادة
     text:
       en: HDPE, 8–12 mm walls
-      ar: HDPE بسماكة 8–12 ملم
+      ar: بلاستيك HDPE بسماكة 8–12 ملم
   - title:
       en: Manufacturing
       ar: التصنيع
