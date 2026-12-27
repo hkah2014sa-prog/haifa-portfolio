@@ -118,6 +118,9 @@ class Site:
         rows = ''
         for c in certs:
             who = ' · '.join(x for x in (self.v(c, 'issuer'), esc(c.get('year') or '')) if x)
+            if not c.get('image') and c.get('verify_url'):
+                rows += f'<li class="cert" data-cat="{esc(c["category"])}"{" data-best" if c.get("featured") else ""}><a class="open" href="{esc(c["verify_url"])}" target="_blank" rel="noopener"><span class="n"><bdi>{self.v(c, "name")}</bdi></span><span class="who">{who}</span></a></li>'
+                continue
             if not c.get('image'):
                 rows += f'<li class="cert" data-cat="{esc(c["category"])}"{" data-best" if c.get("featured") else ""}><div class="open flat"><span class="n"><bdi>{self.v(c, "name")}</bdi></span><span class="who">{who}</span></div></li>'
                 continue

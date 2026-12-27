@@ -687,3 +687,4 @@ html:lang(ar) .tell .big p{font-family:"Site Arabic","Plex Arabic",sans-serif}
 
 .head p .more{display:inline-block;color:var(--cobalt);font-weight:600;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;padding-block:4px}
 #certifications .head p{max-width:none}
+.certs .cert a.open{display:block;margin:0;color:inherit;font-weight:inherit;text-decoration:none}.certs .cert a.open .who{text-decoration:none}
