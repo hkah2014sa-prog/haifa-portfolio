@@ -171,4 +171,6 @@
     b.onclick = () => { still = !still; clouds.forEach(c => c.hold(still)); document.documentElement.classList.toggle('held', still); b.textContent = still ? b.dataset.play : pause; };
   }
 
+  // Films start by themselves only when they are on screen and the visitor has not asked for less motion
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) all('video[muted]').forEach(f => new IntersectionObserver(([e]) => { if (e.isIntersecting) f.play().catch(() => {}); else f.pause(); }, { threshold: .4 }).observe(f));
 })();

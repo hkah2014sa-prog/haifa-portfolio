@@ -68,6 +68,10 @@ content:
       - { name: title, label: اسم المشروع, component: line, required: true }
       - { name: published, component: published }
       - { name: featured, label: مشروع رئيسي (بطاقة داكنة كبيرة), type: boolean, default: false }
+      - { name: award, label: جائزة (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
+      - { name: cover_full, label: الصورة تعبي مكانها كاملة, type: boolean }
+      - { name: cover_home_only, label: الصورة تطلع في الرئيسية فقط, type: boolean }
+      - { name: wide, label: بطاقة بعرض الصفحة, type: boolean }
       - { name: agent, label: وكيل ذكاء اصطناعي (يظهر في قسم الوكلاء), type: boolean }
       - { name: show_logo, label: إظهار شعار الجهة في بطاقة المشروع, type: boolean }
       - { name: logo_on_dark, label: نسخة الشعار للخلفية الغامقة (اختياري), type: image, options: { media: images } }
@@ -122,6 +126,7 @@ content:
                 list: { collapsible: { summary: '{index}. {alt.ar}' } }
                 fields:
                   - { name: image, label: الصورة, type: image, required: true, options: { media: images } }
+                  - { name: video, label: مسار فيديو mp4 (اختياري), type: string }
                   - { name: alt, label: وصف الصورة, component: line, required: true }
                   - { name: caption, label: التعليق تحت الصورة (اختياري), component: line, collapsible: { collapsed: true, summary: '{ar}' } }
           - name: steps
@@ -291,7 +296,10 @@ content:
       - { name: github, label: رابط GitHub, type: string }
       - { name: show_github, label: إظهار رابط GitHub, type: boolean }
       - { name: credly, label: رابط Credly, type: string }
-      - { name: cv, label: السيرة الذاتية PDF, type: file, options: { media: files, extensions: [pdf] } }
+      - { name: cv, label: السيرة الذاتية بالإنجليزي PDF, type: file, options: { media: files, extensions: [pdf] } }
+      - { name: cv_ar, label: السيرة الذاتية بالعربي PDF, type: file, options: { media: files, extensions: [pdf] } }
+      - { name: share_image, label: الصورة اللي تطلع مع الرابط, type: image, options: { media: images } }
+      - { name: site_url, label: رابط الموقع, type: string }
 
   - name: agents
     label: قسم الوكلاء

@@ -688,3 +688,10 @@ html:lang(ar) .tell .big p{font-family:"Site Arabic","Plex Arabic",sans-serif}
 .head p .more{display:inline-block;color:var(--cobalt);font-weight:600;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;padding-block:4px}
 #certifications .head p{max-width:none}
 .certs .cert a.open{display:block;margin:0;color:inherit;font-weight:inherit;text-decoration:none}.certs .cert a.open .who{text-decoration:none}
+/* A project across the full width, and films */
+.shot video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#e9eef6}
+.works .project.wide .show:not(.figure){padding:0}.works .project.wide .show:not(.figure) img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;box-shadow:none}
+@media(min-width:901px){.works .project.wide{grid-column:1/-1;grid-template:auto/minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding:18px}.works .project.wide .show{height:auto;min-height:360px}.works .project.wide .info{padding-block:22px 14px}}
+.works .project .show.full:not(.figure){padding:0;background:#dfeafa}.works .project .show.full:not(.figure) img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;box-shadow:none}
+.award{display:inline-block;margin:0 0 12px;padding:5px 14px;border-radius:99px;background:var(--cobalt);color:#fff!important;font-size:.88rem;font-weight:600;width:auto}.cover img{max-height:none}
+.phead p.award{font-size:.9rem;line-height:1.6;margin:2px 0 14px;max-width:none}@media(max-width:900px){.works .project:not(.wide) .show.full:not(.figure){height:auto;min-height:0;aspect-ratio:16/9}}

@@ -1,0 +1,154 @@
+title:
+  en: Safe cabinet for mental health facilities
+  ar: خزانة آمنة لمنشآت الصحة النفسية
+published: true
+featured: false
+wide: true
+order: 4
+context:
+  en: Course project, Design in Biomedical Engineering (BMT 362), King Saud University, December 2025
+  ar: مشروع مقرر التصميم في الهندسة الطبية الحيوية (BMT 362)، جامعة الملك سعود، ديسمبر 2025
+summary:
+  en: Ordinary cabinets have handles, sharp corners and parts that come loose. We designed one for mental health facilities, where furniture itself has to protect the patient.
+  ar: في الخزائن العادية مقابض وزوايا حادة وأجزاء يمكن فكها. صممنا خزانة لمنشآت الصحة النفسية، حيث يجب أن يحمي الأثاث نفسه المريض.
+cover_full: true
+cover_home_only: true
+cover: /images/projects/safe-cabinet-cover.jpg
+cover_alt:
+  en: Blue glass arches with rounded edges, one inside the other
+  ar: أقواس زجاجية زرقاء بحواف منحنية، متداخلة واحدة داخل الأخرى
+disclaimer:
+  en: A course design project. The figures on this page are design targets, not test results.
+  ar: مشروع تصميم لمقرر جامعي. الأرقام في هذه الصفحة أهداف تصميم، وليست نتائج اختبار.
+highlights:
+- title:
+    en: Problem
+    ar: المشكلة
+  text:
+    en: Handles, corners and removable parts on ordinary furniture can put patients at risk.
+    ar: المقابض والزوايا والأجزاء القابلة للفك في الأثاث العادي قد تعرّض المرضى للخطر.
+- title:
+    en: My part
+    ar: دوري
+  text:
+    en: The final CAD model in Fusion 360. I also worked on the project content and the presentation.
+    ar: النموذج النهائي ثلاثي الأبعاد في Fusion 360، وشاركت في محتوى المشروع وعرضه.
+- title:
+    en: Team
+    ar: الفريق
+  text:
+    en: Four biomedical engineering students
+    ar: أربع طالبات من الهندسة الطبية الحيوية
+- title:
+    en: Outcome
+    ar: المخرجات
+  text:
+    en: A 3D model, a product design specification and a plan for three versions
+    ar: نموذج ثلاثي الأبعاد، ومواصفات تصميم المنتج، وخطة لثلاثة إصدارات
+sections:
+- _block: gallery
+  heading:
+    en: The final model
+    ar: النموذج النهائي
+  body:
+    en: The model from every side, recorded in Fusion 360.
+    ar: النموذج من كل الجهات، مسجّل من Fusion 360.
+  items:
+  - image: /images/projects/safe-cabinet-poster.jpg
+    video: /images/projects/safe-cabinet.mp4
+    alt:
+      en: The cabinet model turning through a full circle
+      ar: نموذج الخزانة يدور دورة كاملة
+- _block: cards
+  heading:
+    en: What makes it safer
+    ar: ما الذي يجعلها أكثر أماناً
+  items:
+  - title:
+      en: No handles or sharp corners
+      ar: بلا مقابض أو زوايا حادة
+    text:
+      en: The front is open, and the top and edges are rounded.
+      ar: الواجهة مفتوحة، والسطح العلوي والحواف منحنية.
+  - title:
+      en: Hard to take apart
+      ar: صعبة الفك
+    text:
+      en: The body is specified as one moulded piece with the shelves built in.
+      ar: حددنا في المواصفات أن يكون الهيكل قطعة واحدة مصبوبة، والأرفف جزءاً منه.
+  - title:
+      en: Easy to clean
+      ar: سهلة التنظيف
+    text:
+      en: HDPE plastic resists water, impact and cleaning chemicals.
+      ar: بلاستيك HDPE يقاوم الماء والصدمات ومواد التنظيف.
+- _block: facts
+  heading:
+    en: Design specification
+    ar: مواصفات التصميم
+  body:
+    en: The targets in the team's specification.
+    ar: الأهداف التي وضعها الفريق للتصميم.
+  items:
+  - title:
+      en: Size
+      ar: الأبعاد
+    text:
+      en: 200 × 70 × 50 cm
+      ar: 200 × 70 × 50 سم
+  - title:
+      en: Material
+      ar: المادة
+    text:
+      en: HDPE, 8–12 mm walls
+      ar: HDPE بسماكة 8–12 ملم
+  - title:
+      en: Manufacturing
+      ar: التصنيع
+    text:
+      en: Rotational moulding
+      ar: القولبة الدورانية
+  - title:
+      en: Load
+      ar: الحمل
+    text:
+      en: At least 200 kg, distributed
+      ar: 200 كجم موزعة على الأقل
+  - title:
+      en: Gaps
+      ar: الفراغات
+    text:
+      en: No wider than 3 mm
+      ar: لا تزيد على 3 ملم
+  - title:
+      en: Weight
+      ar: الوزن
+    text:
+      en: About 50–70 kg
+      ar: 50–70 كجم تقريباً
+- _block: steps
+  heading:
+    en: Planned versions
+    ar: الإصدارات المخطط لها
+  body:
+    en: Safety comes first, then strength, then choice.
+    ar: الأمان أولاً، ثم المتانة، ثم الخيارات.
+  items:
+  - title:
+      en: First version
+      ar: الإصدار الأول
+    text:
+      en: One-piece cabinet with rounded edges that is easy to clean.
+      ar: خزانة من قطعة واحدة بحواف منحنية وسهلة التنظيف.
+  - title:
+      en: Improved version
+      ar: الإصدار المطوّر
+    text:
+      en: Internal reinforcement for higher loads and a surface that is easier to disinfect.
+      ar: تدعيم داخلي لأحمال أعلى، وسطح أسهل في التعقيم.
+  - title:
+      en: Wider range
+      ar: التوسع
+    text:
+      en: More sizes, a shelf layout chosen by the facility and a safe door option.
+      ar: مقاسات أكثر، وتوزيع أرفف تختاره المنشأة، وخيار باب آمن.

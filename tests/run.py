@@ -30,7 +30,7 @@ published: true
 order: 9
 context: {en: Course work, ar: عمل مقرر}
 summary: {en: A short summary., ar: ملخص قصير.}
-cover: /images/projects/overview.jpg
+cover: /images/projects/cardiotriage-pitch.jpg
 cover_alt: {en: A screen, ar: شاشة}
 ''', encoding='utf-8')
 

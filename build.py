@@ -107,7 +107,7 @@ def check_project(p, problems):
         c.bad('', 'اسم الملف لازم يكون حروف إنجليزية صغيرة وأرقام وشرطات')
     for key in ('title', 'context', 'summary'):
         c.both(p, key)
-    for key in ('subtitle', 'question', 'disclaimer'):
+    for key in ('subtitle', 'question', 'disclaimer', 'award'):
         c.both(p, key, required=False)
     for i, who in enumerate(p.get('people') or [], 1):
         c.both(who, 'role', 'people %d › ' % i)
@@ -139,6 +139,9 @@ def check_project(p, problems):
             sub = '%sitem %d › ' % (at, n)
             if kind == 'gallery':
                 c.media(item.get('image'), sub + 'image')
+                film = str(item.get('video') or '').lstrip('/')
+                if film and not (film.startswith('images/') and film.endswith('.mp4') and '..' not in film and (ROOT / film).is_file()):
+                    c.bad(sub + 'video', 'الفيديو لازم يكون ملف mp4 موجود داخل /images/')
                 c.both(item, 'alt', sub)
                 c.both(item, 'caption', sub, required=False)
             elif kind == 'bars':
@@ -211,6 +214,9 @@ def check_profile(x, problems):
     c.link(x.get('github'), 'github')
     c.link(x.get('credly'), 'credly')
     c.media(x.get('cv'), 'cv', folder='files', required=False)
+    c.media(x.get('cv_ar'), 'cv_ar', folder='files', required=False)
+    c.media(x.get('share_image'), 'share_image', required=False)
+    c.link(x.get('site_url'), 'site_url')
     c.media(x.get('university_logo'), 'university_logo', required=False)
 
 
@@ -316,7 +322,7 @@ def stamp(out):
         def add(m):
             goal = (f.parent / m.group(2)).resolve()
             return '%s="%s?v=%s"' % (m.group(1), m.group(2), mark(goal)) if goal.is_file() else m.group(0)
-        f.write_text(re.sub(r'\b(href|src|data-full|data-script)="((?!https?:|data:)[^"?#:]+\.(?:css|js|jpg|png|webp|svg|pdf))"', add, f.read_text(encoding='utf-8')), encoding='utf-8')
+        f.write_text(re.sub(r'\b(href|src|poster|data-full|data-script)="((?!https?:|data:)[^"?#:]+\.(?:css|js|jpg|png|webp|svg|pdf|mp4))"', add, f.read_text(encoding='utf-8')), encoding='utf-8')
     version = hashlib.sha256(b''.join(f.read_bytes() for f in files)).hexdigest()[:12]
     for f in files:
         f.write_text(f.read_text(encoding='utf-8').replace('<html ', '<html data-version="%s" ' % version, 1), encoding='utf-8')
@@ -336,7 +342,7 @@ def check_output(out, problems):
             attrs = dict(attrs)
             if attrs.get('id'):
                 self.ids.add(attrs['id'])
-            for key in ('href', 'src', 'data-full'):
+            for key in ('href', 'src', 'poster', 'data-full'):
                 if attrs.get(key):
                     self.links.append(attrs[key])
 

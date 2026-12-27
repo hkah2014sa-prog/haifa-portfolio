@@ -14,10 +14,14 @@ context:
 summary:
   en: 'A demo web app for emergency teams: it takes symptoms and vital signs by voice or text, estimates cardiac risk, and shows what drove the result.'
   ar: تطبيق ويب تجريبي لفرق الطوارئ. يستقبل الأعراض والعلامات الحيوية بالصوت أو الكتابة، ويقدّر مستوى الخطورة القلبية، ويوضّح العوامل التي أثّرت في النتيجة.
-cover: /images/projects/overview.jpg
+award:
+  en: Won best project
+  ar: فاز بأفضل مشروع
+cover_full: true
+cover: /images/projects/cardiotriage-pitch.jpg
 cover_alt:
-  en: Emergency overview screen with demo patients listed by priority
-  ar: شاشة الطوارئ وفيها مرضى تجريبيون مرتبون حسب الأولوية
+  en: Cover of the CardioTriage pitch, with an ambulance outside an emergency department and an illustrative patient screen
+  ar: غلاف عرض CardioTriage، وفيه سيارة إسعاف أمام قسم الطوارئ وشاشة مريض توضيحية
 disclaimer:
   en: A learning-lab demo app that uses synthetic data. It has not been clinically validated or used with patients.
   ar: تطبيق تجريبي ضمن مختبر تعليمي، ويعمل ببيانات مصطنعة. لم يخضع لتحقق سريري، ولم يُستخدم مع مرضى.
@@ -44,8 +48,8 @@ highlights:
     en: Presented
     ar: العرض
   text:
-    en: At the lab's closing ceremony, 8 July 2026
-    ar: في الحفل الختامي للمختبر، 8 يوليو 2026
+    en: At the lab's closing ceremony, 8 July 2026, where it won best project
+    ar: في الحفل الختامي للمختبر، 8 يوليو 2026، وفاز بأفضل مشروع
 sections:
 - _block: text
   heading:

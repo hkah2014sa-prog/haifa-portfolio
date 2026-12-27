@@ -12,7 +12,7 @@ T = {
     'skip': ('Skip to content', 'انتقل إلى المحتوى'), 'menu': ('Menu', 'القائمة'), 'main': ('Main', 'الرئيسية'), 'language': ('Language', 'اللغة'),
     'profile': ('Profile', 'نبذة'), 'work': ('Work', 'المشاريع'), 'skills': ('Skills', 'المهارات'), 'leadership': ('Leadership', 'القيادة والخبرات'),
     'certifications': ('Certifications', 'الشهادات'), 'contact': ('Contact', 'تواصل'),
-    'see_work': ('See my work', 'تصفّح مشاريعي'), 'cv': ('Download CV', 'تحميل السيرة الذاتية (بالإنجليزية)'), 'play': ('Play motion', 'تشغيل الحركة'), 'pause': ('Pause motion', 'إيقاف الحركة'),
+    'see_work': ('See my work', 'تصفّح مشاريعي'), 'cv': ('Download CV', 'تحميل السيرة الذاتية'), 'play': ('Play motion', 'تشغيل الحركة'), 'pause': ('Pause motion', 'إيقاف الحركة'),
     'degree': ('Degree', 'الدرجة'), 'university': ('University', 'الجامعة'), 'graduation': ('Expected graduation', 'التخرج المتوقع'), 'languages': ('Languages', 'اللغات'), 'looking': ('Looking for', 'أبحث عن'),
     'selected': ('Selected work', 'أبرز المشاريع'), 'read': ('Project details', 'تفاصيل المشروع'),
     'skills_title': ('Skills', 'المهارات'), 'tools': ('Tools', 'الأدوات'),

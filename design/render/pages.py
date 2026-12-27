@@ -58,7 +58,7 @@ class Site:
         return f'<a class="{cls}" href="{esc(url)}" target="_blank" rel="noopener">{label}</a>' if url else ''
 
     def cv(self, cls):
-        return f'<a class="{cls}" href="{self.media(self.profile["cv"])}" download data-cv>{self.t("cv")}</a>' if self.profile.get('cv') else ''
+        return f'<a class="{cls}" href="{self.media((self.ar and self.profile.get("cv_ar")) or self.profile["cv"])}" download data-cv>{self.t("cv")}</a>' if self.profile.get('cv') else ''
 
     # --- page frame
     def page(self, file, title, description, body, current):
@@ -73,6 +73,11 @@ class Site:
         redirect = "<script>try{var w=localStorage.getItem('lang');if(w&&w!=='%s')location.replace('%s'+location.hash)}catch(e){}</script>" % (self.lang, other)
         names = p['name']
         person = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': names[self.lang], 'alternateName': names['en' if self.ar else 'ar'], 'description': self.raw(p, 'role'), 'affiliation': {'@type': 'CollegeOrUniversity', 'name': self.raw(p, 'university')}, 'sameAs': [x for x in (p['linkedin'], p.get('github') if p.get('show_github') else '', p.get('credly')) if x]}, ensure_ascii=False).replace('<', '\\u003c')
+        share = ''
+        if p.get('share_image') and p.get('site_url'):
+            self.media(p['share_image'])
+            base = p['site_url'].rstrip('/') + '/'
+            share = f'\n<meta property="og:url" content="{esc(base)}{"ar/" if self.ar else ""}{"" if file == "index.html" else file}">\n<meta property="og:image" content="{esc(base)}{esc(str(p["share_image"]).lstrip("/"))}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">'
         github = self.external(p.get('github') if p.get('show_github') else '', 'GitHub', 'btn line')
         phone = f'<li><span>{t("phone")}</span><a href="tel:{esc(str(p["phone"]).replace(" ", ""))}" dir="ltr">{esc(p["phone"])}</a></li>' if p.get('show_phone') and p.get('phone') else ''
         path = self.out / ('ar' if self.ar else '') / file
@@ -88,7 +93,7 @@ class Site:
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{self.v(p, 'name')}">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{description}">
+<meta property="og:description" content="{description}">{share}
 <meta name="theme-color" content="#f0f4fb">
 <link rel="alternate" hreflang="{'en' if self.ar else 'ar'}" href="{other}">
 <link rel="icon" href="{ICON}">
@@ -143,9 +148,10 @@ class Site:
             if x.get('cover_figure'):
                 visual = '<div class="show figure">' + getattr(figures, x['cover_figure'])(self.L) + '</div>'
             else:
-                visual = f'<figure class="show"><img src="{self.media(x["cover"])}" alt="{v(x, "cover_alt")}" loading="lazy"></figure>'
+                visual = f'<figure class="show{" full" if x.get("cover_full") else ""}"><img src="{self.media(x["cover"])}" alt="{v(x, "cover_alt")}" loading="lazy"></figure>'
+            award = f'<p class="award">{v(x, "award")}</p>' if v(x, 'award') else ''
             badge = f'<img class="partner" src="{self.media(x.get("logo_on_dark") or x["logo"])}" alt="">' if x.get('show_logo') and x.get('logo') else ''
-            return f'<article class="project">{visual}<div class="info">{badge}<p class="tag">{v(x, "context")}</p><h3><a href="{href}">{v(x, "title")}</a></h3><p class="lead-line">{lead}</p>{part}{self.people(x)}<a class="btn dark-btn" href="{href}">{t("read")}</a></div></article>'
+            return f'<article class="project{" wide" if x.get("wide") else ""}">{visual}<div class="info">{badge}{award}<p class="tag">{v(x, "context")}</p><h3><a href="{href}">{v(x, "title")}</a></h3><p class="lead-line">{lead}</p>{part}{self.people(x)}<a class="btn dark-btn" href="{href}">{t("read")}</a></div></article>'
         cards = ''.join(card(x) for x in d['projects'] if not x.get('agent'))
         g = d['agents']
         soon = ''.join(f'<li><span class="orbit" aria-hidden="true"><i></i><i></i><i></i></span><h3>{v(i, "title")}</h3><p>{t("soon")}</p></li>' for i in g.get('soon') or [])
@@ -224,7 +230,8 @@ class Site:
             mark = f'<u style="inset-inline-start:{s["reference"] / top * 100:.1f}%"></u>' if isinstance(s.get('reference'), (int, float)) else ''
             inner = '<ul class="funnel">' + ''.join(f'<li><div><span>{v(x, "label")}</span><b dir="ltr">{show(x["value"])}</b></div><div class="track"><i style="width:{x["value"] / top * 100:.1f}%"></i>{mark}</div></li>' for x in items) + '</ul>'
         elif kind == 'gallery':
-            inner = ''.join(f'<figure class="shot"><img src="{self.media(x["image"])}" alt="{v(x, "alt")}" loading="lazy">' + (f'<figcaption>{v(x, "caption")}</figcaption>' if v(x, 'caption') else '') + '</figure>' for x in items)
+            film = lambda x: f'<video src="{self.media(x["video"])}" poster="{self.media(x["image"])}" aria-label="{v(x, "alt")}" muted loop playsinline controls preload="metadata"></video>' if x.get('video') else f'<img src="{self.media(x["image"])}" alt="{v(x, "alt")}" loading="lazy">'
+            inner = ''.join(f'<figure class="shot">{film(x)}' + (f'<figcaption>{v(x, "caption")}</figcaption>' if v(x, 'caption') else '') + '</figure>' for x in items)
         elif kind == 'figure':
             inner = getattr(figures, s['figure'])(self.L)
         else:
@@ -241,14 +248,14 @@ class Site:
         lead = v(x, 'subtitle') or v(x, 'question') or v(x, 'summary')
         note = f'<p class="disclaimer">{v(x, "disclaimer")}</p>' if v(x, 'disclaimer') else ''
         links = self.external(x.get('demo'), t('demo'), 'btn solid') + self.external(x.get('repository'), t('code'), 'btn line')
-        top = f'<header class="phead" data-script="{self.up}ribbon.js"><div class="stage" aria-hidden="true"><canvas></canvas></div><div class="wrap">{logo}<p class="role">{v(x, "context")}</p><h1 class="{"long" if len(self.raw(x, "title")) > 26 else ""}">{v(x, "title")}</h1><p>{lead}</p>{self.people(x)}{f"<div class=actions>{links}</div>" if links else ""}{note}</div></header>'
+        top = f'<header class="phead" data-script="{self.up}ribbon.js"><div class="stage" aria-hidden="true"><canvas></canvas></div><div class="wrap">{logo}<p class="role">{v(x, "context")}</p>{f'<p class="award">{v(x, "award")}</p>' if v(x, "award") else ""}<h1 class="{"long" if len(self.raw(x, "title")) > 26 else ""}">{v(x, "title")}</h1><p>{lead}</p>{self.people(x)}{f"<div class=actions>{links}</div>" if links else ""}{note}</div></header>'
         glance = '<dl class="glance4">' + ''.join(f'<div><dt>{v(h, "title")}</dt><dd>{v(h, "text")}</dd></div>' for h in x.get('highlights') or []) + '</dl>' if x.get('highlights') else ''
         toc = ''.join(f'<li><a href="#s{i}">{v(s, "heading")}</a></li>' for i, s in enumerate(sections, 1))
         nav = f'<nav class="toc" aria-label="{t("on_page")}"><details open><summary>{t("on_page")}</summary><ol>{toc}</ol></details></nav>'
         # the summary is already under the title when there is no subtitle or question
         intro = f'<div class="prose intro">{rich(self.raw(x, "summary"))}</div>' if not glance and lead != v(x, 'summary') else ''
         shown = {str(i.get('image')) for s in sections if s['_block'] == 'gallery' for i in s.get('items') or []}
-        if x.get('cover') and str(x['cover']) not in shown:
+        if x.get('cover') and not x.get('cover_home_only') and str(x['cover']) not in shown:
             intro += f'<figure class="shot cover"><img src="{self.media(x["cover"])}" alt="{v(x, "cover_alt")}"></figure>'
         if not sections:
             nav = ''
