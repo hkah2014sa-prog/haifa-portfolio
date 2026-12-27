@@ -209,6 +209,7 @@ def check_profile(x, problems):
         c.bad('phone', 'رقم الجوال ناقص أو مكتوب غلط')
     c.link(x.get('linkedin'), 'linkedin', required=True)
     c.link(x.get('github'), 'github')
+    c.link(x.get('credly'), 'credly')
     c.media(x.get('cv'), 'cv', folder='files', required=False)
     c.media(x.get('university_logo'), 'university_logo', required=False)
 

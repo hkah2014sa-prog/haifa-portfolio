@@ -72,7 +72,7 @@ class Site:
         # applies the saved language before anything is drawn
         redirect = "<script>try{var w=localStorage.getItem('lang');if(w&&w!=='%s')location.replace('%s'+location.hash)}catch(e){}</script>" % (self.lang, other)
         names = p['name']
-        person = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': names[self.lang], 'alternateName': names['en' if self.ar else 'ar'], 'description': self.raw(p, 'role'), 'affiliation': {'@type': 'CollegeOrUniversity', 'name': self.raw(p, 'university')}, 'sameAs': [p['linkedin']]}, ensure_ascii=False).replace('<', '\\u003c')
+        person = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': names[self.lang], 'alternateName': names['en' if self.ar else 'ar'], 'description': self.raw(p, 'role'), 'affiliation': {'@type': 'CollegeOrUniversity', 'name': self.raw(p, 'university')}, 'sameAs': [x for x in (p['linkedin'], p.get('github') if p.get('show_github') else '', p.get('credly')) if x]}, ensure_ascii=False).replace('<', '\\u003c')
         github = self.external(p.get('github') if p.get('show_github') else '', 'GitHub', 'btn line')
         phone = f'<li><span>{t("phone")}</span><a href="tel:{esc(str(p["phone"]).replace(" ", ""))}" dir="ltr">{esc(p["phone"])}</a></li>' if p.get('show_phone') and p.get('phone') else ''
         path = self.out / ('ar' if self.ar else '') / file
@@ -106,7 +106,7 @@ class Site:
 <footer id="contact" class="dark"><div class="wrap">
 <h2>{self.v(p, 'contact_line')}</h2>
 <ul class="reach"><li><span>{t('email')}</span><a href="mailto:{esc(p['email'])}" dir="ltr">{esc(p['email'])}</a></li>{phone}</ul>
-<div class="actions"><button class="btn solid" id="copy" type="button" data-done="{t('copied')}">{t('copy')}</button>{self.external(p['linkedin'], 'LinkedIn', 'btn line')}{github}{self.cv('btn line')}</div>
+<div class="actions"><button class="btn solid" id="copy" type="button" data-done="{t('copied')}">{t('copy')}</button>{self.external(p['linkedin'], 'LinkedIn', 'btn line')}{github}{self.external(p.get('credly'), 'Credly', 'btn line')}{self.cv('btn line')}</div>
 <div class="foot"><span>{self.v(p, 'location')}</span><span>{self.v(p, 'languages')}</span><a href="#main">{t('top')}</a></div></div></footer>
 <script src="{self.up}main.js"></script>{'<script src="../type-ar.js" defer></script>' if self.ar else ''}
 </body>
@@ -171,6 +171,7 @@ class Site:
         else:
             members = ', '.join(members[:-1]) + (' and ' if members[1:] else '') + ''.join(members[-1:])
         also = f'<p class="also">{t("also")} {members}</p>' if members else ''
+        credly = ' ' + self.external(p.get('credly'), t('credly'), 'more') if p.get('credly') else ''
         home_certs = [c for c in d['certificates'] if c['category'] != 'vol']
         best = [c for c in home_certs if c.get('featured')]
         used = [k for k in strings.CATEGORIES if any(c['category'] == k for c in home_certs)]
@@ -199,7 +200,7 @@ class Site:
 
 <section class="dark scene" id="skills" data-script="{self.up}cloud.js"><div class="stage" aria-hidden="true"><canvas></canvas></div><div class="wrap"><div class="head"><h2>{t('skills_title')}</h2></div><div class="columns">{rows}</div></div><div class="glide kit" aria-label="{t('tools')}" role="group"><ul>{tools}</ul><ul aria-hidden="true">{tools}</ul></div></section>
 
-<section class="light tint" id="certifications"><div class="wrap panel"><div class="head"><h2>{t('certifications')}</h2><p>{t('cert_help')}</p></div>
+<section class="light tint" id="certifications"><div class="wrap panel"><div class="head"><h2>{t('certifications')}</h2><p>{t('cert_help')}{credly}</p></div>
 <div class="tabs" role="group" aria-label="{t('filter')}">{tabs}</div>{self.cert_rows(home_certs)}{self.viewer()}</div></section>'''
         self.page('index.html', f'{v(p, "name")} | {v(p, "role")}', v(p, 'description'), body, 'home')
 

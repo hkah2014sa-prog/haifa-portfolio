@@ -25,7 +25,7 @@ T = {
     'skills_sub': ('Each skill comes with the project where I used it.', 'كل مهارة ومعها المشروع الذي استخدمتها فيه.'),
     'cert_sub': ('The courses behind these skills, starting with my own field.', 'الدورات التي بنيت بها هذه المهارات، وتبدأ بمجال تخصصي.'), 'next': ('Next', 'التالي'),
     'cert_help': ('Select a name to see the certificate.', 'اضغط على اسم الشهادة لعرضها.'), 'show_cert': ('Certificate', 'الشهادة'), 'filter': ('Filter certificates', 'تصفية الشهادات'), 'close': ('Close', 'إغلاق'), 'verify': ('Verify credential', 'تحقّق من الشهادة'),
-    'touch': ('Get in touch', 'تواصل معي'), 'copy': ('Copy email', 'نسخ البريد'), 'copied': ('Email copied', 'تم نسخ البريد'), 'top': ('Back to top', 'العودة إلى الأعلى'),
+    'touch': ('Get in touch', 'تواصل معي'), 'credly': ('My badges on Credly', 'شاراتي الرقمية على Credly'), 'copy': ('Copy email', 'نسخ البريد'), 'copied': ('Email copied', 'تم نسخ البريد'), 'top': ('Back to top', 'العودة إلى الأعلى'),
     'on_page': ('On this page', 'في هذه الصفحة'), 'technical': ('Technical details', 'تفاصيل تقنية'), 'code': ('Source code', 'الكود المصدري'), 'demo': ('Open the demo', 'افتح النسخة التجريبية'),
     'all_work': ('All projects', 'كل المشاريع'),
 }

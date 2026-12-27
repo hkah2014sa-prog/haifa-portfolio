@@ -290,6 +290,7 @@ content:
       - { name: linkedin, label: رابط LinkedIn, type: string, required: true }
       - { name: github, label: رابط GitHub, type: string }
       - { name: show_github, label: إظهار رابط GitHub, type: boolean }
+      - { name: credly, label: رابط Credly, type: string }
       - { name: cv, label: السيرة الذاتية PDF, type: file, options: { media: files, extensions: [pdf] } }
 
   - name: agents

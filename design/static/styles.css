@@ -684,3 +684,6 @@ html:lang(ar) .tell .big p{font-family:"Site Arabic","Plex Arabic",sans-serif}
 .stage canvas{opacity:0;transition:opacity .9s ease}.stage canvas.ready,.scene .stage canvas{opacity:1}.stage .glass{display:block;width:100%;height:100%;object-fit:fill}html[dir=ltr] .stage .glass{transform:scaleX(-1)}
 .front.live .stage{animation:none}@media(min-width:901px){.front.live .stage{-webkit-mask:none;mask:none}}
 @media print{.phead .stage{display:none!important}}
+
+.head p .more{display:inline-block;color:var(--cobalt);font-weight:600;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;padding-block:4px}
+#certifications .head p{max-width:none}
