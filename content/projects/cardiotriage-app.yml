@@ -57,16 +57,14 @@ sections:
     en: See it work
     ar: شاهد التطبيق
   body:
-    en: One patient from intake to monitoring, in 46 seconds. The data is synthetic and there is no sound.
-    ar: حالة واحدة من الإدخال إلى المراقبة في 46 ثانية. البيانات مصطنعة، والفيديو بلا صوت.
+    en: One patient from Arabic voice intake to live monitoring, with the rooms and the staff list along the way. This is a visual presentation of the app's interface with synthetic data, and it has no sound.
+    ar: حالة واحدة من الإدخال الصوتي بالعربية إلى المراقبة، مرورًا بالغرف والطاقم الطبي. عرض بصري لواجهة التطبيق ببيانات مصطنعة، وبلا صوت.
   items:
-  - image: /images/projects/cardiotriage-demo-en.jpg
-    image_ar: /images/projects/cardiotriage-demo-ar.jpg
-    video: /images/projects/cardiotriage-demo-en.mp4
-    video_ar: /images/projects/cardiotriage-demo-ar.mp4
+  - image: /images/projects/cardiotriage-film.jpg
+    video: /images/projects/cardiotriage-film.mp4
     alt:
-      en: Film of the CardioTriage app, showing patient intake, the risk level with its reasons, and the monitoring screen
-      ar: فيديو لتطبيق CardioTriage يوضح إدخال الحالة ومستوى الخطورة مع الأسباب وشاشة المراقبة
+      en: Film of the CardioTriage app, showing Arabic voice intake, the risk level with its reasons, the rooms, the staff list and the monitoring screen
+      ar: فيديو لتطبيق CardioTriage يوضح الإدخال الصوتي بالعربية ومستوى الخطورة مع الأسباب والغرف والطاقم الطبي وشاشة المراقبة
 - _block: text
   heading:
     en: The problem
