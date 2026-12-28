@@ -38,7 +38,7 @@ For the open fonts in the table, no credit line is needed on the site. The fonts
 | CardioTriage film (`images/projects/cardiotriage-film.mp4`) | The app's screens redrawn for the film, with synthetic data | Own work |
 | CardioTriage pitch cover (`images/projects/cardiotriage-pitch.jpg`) | From the team's IBM pitch deck | Supplied by Haifa |
 | The moving backgrounds (`cloud.js`, CSS), diagrams | Made for this site | No outside material |
-| `images/projects/overview.jpg`, `admit.jpg`, `monitoring.jpg` | H & H Biotech app screenshots, supplied by Haifa | **Confirm** the teammate agrees to publishing them |
+| `images/projects/app-*.jpg` | Screens of the H & H Biotech app, redrawn for the film with synthetic data | **Confirm** the teammate agrees to publishing them |
 | `images/projects/hh-biotech.webp` | H & H Biotech logo, from the pitch file | **Confirm** who made it and that it may be published |
 | `images/organizations/king-saud-university.png`, `alinma.png` | The university and Alinma, taken from Haifa's own certificates | **Confirm** they allow this use, or replace with their official files |
 | `images/organizations/beyond-ai.png`, `sejal.png`, `kiffah.png`, `darb.png`, `numu.png`, `occupational-therapy-club.png`, `biomedical-engineering-technology-society.png`, `kiswat-farah.png`, `cultural-social-club.png`, `ihtiwaa.png`, `tazeez-annual-conference.png`, `applied-medical-sciences-conference.png` | Each initiative or event, supplied by Haifa or taken from her report and certificates. Backgrounds were removed, and Darb, Numu and Sejal, drawn in white on a colour, now use that colour on white | **Confirm** with each one, and replace them with the original files when available |

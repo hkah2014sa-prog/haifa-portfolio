@@ -232,7 +232,11 @@ class Site:
         elif kind == 'gallery':
             pick = lambda x, k: (self.ar and x.get(k + '_ar')) or x[k]
             film = lambda x: f'<video src="{self.media(pick(x, "video"))}" poster="{self.media(pick(x, "image"))}" aria-label="{v(x, "alt")}" muted loop playsinline controls preload="metadata"></video>' if x.get('video') else f'<img src="{self.media(x["image"])}" alt="{v(x, "alt")}" loading="lazy">'
-            inner = ''.join(f'<figure class="shot">{film(x)}' + (f'<figcaption>{v(x, "caption")}</figcaption>' if v(x, 'caption') else '') + '</figure>' for x in items)
+            if len(items) > 3 and not any(x.get('video') for x in items):
+                # several screens: a grid, and each one opens large
+                inner = '<div class="shots">' + ''.join(f'<button type="button" class="open" aria-haspopup="dialog" data-full="{self.media(x["image"])}" data-url="" data-note=""><img src="{self.media(x["image"])}" alt="{v(x, "alt")}" loading="lazy"><span class="n">{v(x, "caption") or v(x, "alt")}</span></button>' for x in items) + '</div>'
+            else:
+                inner = ''.join(f'<figure class="shot">{film(x)}' + (f'<figcaption>{v(x, "caption")}</figcaption>' if v(x, 'caption') else '') + '</figure>' for x in items)
         elif kind == 'figure':
             inner = getattr(figures, s['figure'])(self.L)
         else:
@@ -263,7 +267,7 @@ class Site:
         rest = self.d['projects'][self.d['projects'].index(x) + 1:]
         following = (rest[0]['_slug'] + '.html', v(rest[0], 'title')) if rest else ('leadership.html', v(self.d['leadership_page'], 'title'))
         back = f'<a class="btn dark-btn" href="index.html#work">{t("all_work")}</a>'
-        body = top + f'<div class="sheet light"><div class="wrap">{glance}{intro}<div class="doc{"" if sections else " empty"}">{nav}<article>' + ''.join(self.section(s, i) for i, s in enumerate(sections, 1)) + f'</article></div>{self.onward(*following, back)}</div></div>'
+        body = top + f'<div class="sheet light"><div class="wrap">{glance}{intro}<div class="doc{"" if sections else " empty"}">{nav}<article>' + ''.join(self.section(s, i) for i, s in enumerate(sections, 1)) + f'</article></div>{self.viewer().replace("<dialog ", '<dialog class="wide" ', 1) if 'class="shots"' in ''.join(self.section(s, i) for i, s in enumerate(sections, 1)) else ''}{self.onward(*following, back)}</div></div>'
         self.page(x['_slug'] + '.html', f'{v(x, "title")} | {v(self.profile, "name")}', v(x, 'summary'), body, 'work')
 
     # --- leadership

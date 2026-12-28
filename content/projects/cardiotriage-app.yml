@@ -133,27 +133,48 @@ sections:
     en: Screens
     ar: شاشات التطبيق
   body:
-    en: All names and values in these screens are synthetic demo data.
-    ar: كل الأسماء والقيم في هذه الشاشات تجريبية ومصطنعة.
+    en: The app's interface as redrawn for the film. All names and values are synthetic. Select a screen to enlarge it.
+    ar: واجهة التطبيق كما أُعيد رسمها للفيديو. كل الأسماء والقيم مصطنعة. اضغط على أي شاشة لتكبيرها.
   items:
-  - image: /images/projects/admit.jpg
+  - image: /images/projects/app-voice.jpg
     alt:
-      en: Admit patient form with voice input in Arabic or English
-      ar: نموذج تسجيل المريض مع الإدخال الصوتي بالعربية أو الإنجليزية
+      en: Arabic voice input turning speech into text on the patient form
+      ar: الإدخال الصوتي بالعربية في نموذج المريض
     caption:
-      en: Patient intake, with voice input in Arabic or English.
-      ar: تسجيل المريض، مع إمكانية الإدخال الصوتي بالعربية أو الإنجليزية.
-  - image: /images/projects/overview.jpg
+      en: 'Voice input: the doctor speaks in Arabic or English and the form fills in.'
+      ar: 'الإدخال الصوتي: يتحدث الطبيب بالعربية أو الإنجليزية وتُعبّأ الخانات.'
+  - image: /images/projects/app-assessment.jpg
     alt:
-      en: Emergency overview with demo patients by risk level
-      ar: شاشة الطوارئ وفيها مرضى تجريبيون حسب مستوى الخطورة
+      en: A completed form beside a critical triage result and its reasons
+      ar: نموذج مكتمل وبجانبه نتيجة حرجة مع أسبابها
     caption:
-      en: Emergency overview, sorted by priority.
-      ar: شاشة الطوارئ، والحالات فيها مرتبة حسب الأولوية.
-  - image: /images/projects/monitoring.jpg
+      en: 'The triage level, with the reason behind it.'
+      ar: 'مستوى الخطورة، ومعه أسبابه.'
+  - image: /images/projects/app-registry.jpg
     alt:
-      en: Vital signs of a demo patient
-      ar: العلامات الحيوية لمريض تجريبي
+      en: Emergency overview with four demo patients in order of priority
+      ar: لوحة الطوارئ وفيها أربعة مرضى تجريبيين حسب الأولوية
     caption:
-      en: Vital-sign monitoring screen with demo values.
-      ar: شاشة متابعة العلامات الحيوية بقيم تجريبية.
+      en: 'The emergency overview, with the most urgent patient first.'
+      ar: 'لوحة الطوارئ، والحالة الأكثر خطورة في الأعلى.'
+  - image: /images/projects/app-rooms.jpg
+    alt:
+      en: Department rooms with occupied and available rooms
+      ar: غرف القسم المشغولة والمتاحة
+    caption:
+      en: 'Rooms: which are occupied, and by whom.'
+      ar: 'الغرف: المشغول منها والمتاح، ومن فيها.'
+  - image: /images/projects/app-staff.jpg
+    alt:
+      en: Roster of nine demo physicians with specialization, shift and status
+      ar: قائمة تسعة أطباء تجريبيين مع التخصص والمناوبة والحالة
+    caption:
+      en: 'Medical staff, with specialization, shift and availability.'
+      ar: 'الطاقم الطبي، بالتخصص والمناوبة والتوفر.'
+  - image: /images/projects/app-live.jpg
+    alt:
+      en: Vital signs and active alerts of a demo patient
+      ar: العلامات الحيوية والتنبيهات لمريض تجريبي
+    caption:
+      en: 'Live monitoring screen, with simulated vital signs and alerts.'
+      ar: 'شاشة المراقبة، بعلامات حيوية وتنبيهات تجريبية.'
