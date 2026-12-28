@@ -33,7 +33,8 @@ For the open fonts in the table, no credit line is needed on the site. The fonts
 | Files | Owner | Status |
 |---|---|---|
 | The liquid-glass heartbeat on the cover (`design/static/glass.webp`, moved by `design/static/ribbon.js`) | Modelled and rendered for this site in Blender. The curve is a drawing, not a patient recording | No outside model |
-| Glass arches on the safe cabinet card (`images/projects/safe-cabinet-cover.jpg`) and the link picture (`images/share.jpg`) | Modelled and made for this site | No outside model |
+| Cabinet picture on the project card (`images/projects/safe-cabinet-cover.jpg`) | Modelled for this site after the team's design in Fusion 360 | Illustration, not a photo or the CAD file |
+| Link picture (`images/share.jpg`) | Modelled and made for this site | No outside model |
 | Cabinet model film (`images/projects/safe-cabinet.mp4`) | Haifa's Fusion 360 recording from the team's course project | Interface cropped out |
 | CardioTriage film (`images/projects/cardiotriage-film.mp4`) | The app's screens redrawn for the film, with synthetic data | Own work |
 | CardioTriage pitch cover (`images/projects/cardiotriage-pitch.jpg`) | From the team's IBM pitch deck | Supplied by Haifa |
